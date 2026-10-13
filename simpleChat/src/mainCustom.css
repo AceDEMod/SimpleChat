@@ -1,0 +1,57 @@
+.textContainer {
+    width: 40em;
+    height: 25em;
+    text-align: right;
+    border: solid black 5px;
+    border-radius: 5%;
+    margin: 1em;
+    padding: 2%;
+    background-color:rgb(226, 235, 252);
+    overflow: scroll;
+}
+
+.mainDiv {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/*=================================*/
+
+.inputArea {
+    display: flex;
+    align-items: center; 
+    gap: 10px; 
+}
+
+.chatBox {
+    width: 25em;
+    height: 5em;
+    border-radius: 1em;
+    background-color:rgb(226, 235, 252);
+    font-size: 16px; 
+    font-family: inherit;
+}
+
+.enterB {
+    width: 5em;
+    height: 5em;
+    margin: 1em;
+}
+
+/*=================================*/
+
+.msgDiv {
+    border: 0.5px solid black;
+    border-radius: 5%;
+    width: fit-content;
+    padding: 10px 15px;
+    margin: 8px;
+    margin-left: auto;
+    background-color: bisque;
+}
+
+.username {
+    font-size: small;
+}
