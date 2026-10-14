@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import FirstPage from './FirstPage.jsx' // done
-import MainPage from './MainPage.jsx'
+import { useState } from 'react'
+import App from './App'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <FirstPage />
+    <App />
   </StrictMode>,
 )

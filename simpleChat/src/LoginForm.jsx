@@ -1,8 +1,11 @@
 import "./sizings.css"
 import { useRef } from 'react';
 
-export default function LoginForm (props) {
-
+export default function LoginForm ({ setPage }) {
+    
+    //==================================
+    // pass and user : admin
+    // this is simulation for api
     const user = useRef(null);
     const pass = useRef(null);
 
@@ -13,11 +16,13 @@ export default function LoginForm (props) {
 
         if (userVal === "admin" && passVal === "admin") {
             console.log("Logging in...")
+            setPage("main");
         } else {
             console.log("Wrong username or password")
         }
         
     }
+    //==================================
 
     return (
         <form className="form" onSubmit={Authenticate}>
