@@ -5,6 +5,6 @@ import MainPage from './MainPage.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <MainPage />
+    <FirstPage />
   </StrictMode>,
 )
