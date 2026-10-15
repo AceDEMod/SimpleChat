@@ -3,7 +3,7 @@ import MainPage from "./Main/MainPage"
 
 import { useState } from "react"
 
-export default function App (props) {
+export default function Router (props) {
 
     // first || main
     const [page,setPage] = useState("first");
