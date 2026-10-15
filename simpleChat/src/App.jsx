@@ -1,5 +1,5 @@
-import FirstPage from "./FirstPage"
-import MainPage from "./MainPage"
+import FirstPage from "./Registration/FirstPage"
+import MainPage from "./Main/MainPage"
 
 import { useState } from "react"
 
