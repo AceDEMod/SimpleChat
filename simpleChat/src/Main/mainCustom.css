@@ -1,8 +1,7 @@
 .textContainer {
     width: 40em;
     height: 25em;
-    text-align: right;
-    border: solid black 5px;
+    border: solid black 2px;
     border-radius: 5%;
     margin: 1em;
     padding: 2%;
@@ -32,26 +31,47 @@
     background-color:rgb(226, 235, 252);
     font-size: 16px; 
     font-family: inherit;
+    padding: 10px;
 }
 
-.enterB {
+.areaB {
     width: 5em;
     height: 5em;
     margin: 1em;
+    text-align: center;
+    align-items: center;
 }
+
+.enterB {
+    width: 100%;
+    height: 50%;
+    margin-bottom: 1em;
+    border: 1px solid black;
+    border-radius: 1em;
+}
+
+
 
 /*=================================*/
 
 .msgDiv {
     border: 0.5px solid black;
-    border-radius: 5%;
+    border-radius: 1vh;
     width: fit-content;
     padding: 10px 15px;
     margin: 8px;
     margin-left: auto;
     background-color: bisque;
+    font-size: medium;
 }
 
 .username {
-    font-size: small;
+    font-size: smaller;
+    text-align: right;
+}
+
+.fileImg {
+    max-width: 150px;
+    max-height: 150px;
+    display: block;
 }
