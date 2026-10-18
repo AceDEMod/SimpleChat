@@ -1,26 +1,41 @@
 import "./sizings.css"
 import { useRef } from 'react';
+import { supabase } from "../supabaseClient";
 
 export default function LoginForm ({ setPage }) {
     
     //==================================
-    // pass and user : admin
-    // this is simulation for api
     const user = useRef(null);
     const pass = useRef(null);
 
-    function Authenticate(e) {
-        e.preventDefault();        
-        var userVal = user.current.value;
-        var passVal = pass.current.value;
+    async function Authenticate(e) {
+        e.preventDefault();
+        const usernameVal = user.current.value;
+        const passVal = pass.current.value;
 
-        if (userVal === "admin" && passVal === "admin") {
-            console.log("Logging in...")
-            setPage("main");
-        } else {
-            console.log("Wrong username or password")
+        const { data: userData, error: lookupError } = await supabase
+            .from('username_lookup')
+            .select('email')
+            .eq('username', usernameVal)
+            .maybeSingle();
+
+        if (lookupError || !userData) {
+            alert("User not found!");
+            return;
         }
-        
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: userData.email,
+            password: passVal,
+        });
+
+        if (error) {
+            //console.log("Login error:", error.message);
+            alert("Invalid password or login failed!");
+        } else {
+            //console.log("Logged in successfully as:", usernameVal);
+            setPage("main"); // my router
+        }
     }
     //==================================
 

@@ -1,28 +1,37 @@
 import "./sizings.css"
 import { useRef } from 'react';
+import { supabase } from "../supabaseClient"
 
 export default function RegisterForm ({ setPage }) {
 
     //==================================
-    // pass and user : admin, email: admin@gmail.com
-    // this is simulation for api
     const user = useRef(null);
     const pass = useRef(null);
     const email = useRef(null);
     
-    function Authenticate(e) {
+    async function Authenticate(e) {
         e.preventDefault();        
-        var userVal = user.current.value;
-        var passVal = pass.current.value;
-        var emailVal = email.current.value;
+        const userVal = user.current.value;
+        const passVal = pass.current.value;
+        const emailVal = email.current.value;
     
-        if (userVal === "admin" && passVal === "admin" && emailVal === "admin@gmail.com") {
-            console.log("Logging in...")
-            setPage("main");
+        const { data, error } = await supabase.auth.signUp({
+            email: emailVal,
+            password: passVal,
+            options: {
+                data: {
+                    username: userVal
+                }
+            }
+        });
+
+        if (error) {
+            //console.log("Error registering: " + error.message);
+            alert("Registration failed: " + error.message);
         } else {
-            console.log("Wrong username or password")
+            //console.log("User registered successfully!", data);
+            setPage("main"); // my router
         }
-            
     }
     //==================================
 
