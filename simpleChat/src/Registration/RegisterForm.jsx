@@ -30,7 +30,7 @@ export default function RegisterForm ({ setPage }) {
             alert("Registration failed: " + error.message);
         } else {
             //console.log("User registered successfully!", data);
-            setPage("main"); // my router
+            alert("Registered sucessfully!\nYou can now log in!"); // my router
         }
     }
     //==================================

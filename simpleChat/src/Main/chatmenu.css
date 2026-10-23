@@ -18,6 +18,16 @@
     overflow: scroll;
 }
 
+.selectedChatItem {
+    display: flexbox;
+    width: 90%;
+    margin: 1em;
+    border: solid black 1px;
+    border-radius: 1em;
+    overflow: scroll;
+    background-color: rgba(127, 255, 212, 0.352);
+}
+
 .chatName {
     font-size: med;
     font-weight: bold;

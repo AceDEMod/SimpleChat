@@ -1,12 +1,10 @@
 import "./textbox.css"
 import { useState, useEffect, useRef } from "react";
 
-export default function TextBox(props) {
-    // for testing
-    var currentUser = "Laze";
+export default function TextBox({messages, setMessages, 
+    currentUser}) {
 
     const [textValue, setTextValue] = useState("");
-    const [messages, setMessages] = useState([]);
     const [selectedFile, setSelectedFile] = useState(null);
 
     const fileInputRef = useRef(null);
@@ -14,12 +12,11 @@ export default function TextBox(props) {
 
     //============= Functions ======================
 
-    // 2. Function to scroll to the bottom
     const scrollToBottom = () => {
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        messagesEndRef.current?.scrollIntoView({ behavior: 
+            "smooth" });
     };
 
-    // 3. Trigger the scroll whenever the 'messages' array changes
     useEffect(() => {
         scrollToBottom();
     }, [messages]);
@@ -30,6 +27,7 @@ export default function TextBox(props) {
         if (textValue.length <= 300) {
             return true;
         } else {
+            //delete first message
             setTextValue("");
             console.log("Input too big!");
             return false;
@@ -81,10 +79,12 @@ export default function TextBox(props) {
             {/* Screen area */}
 
             <div id="chat" className="textContainer">
-                {messages.map((msg, index) => (
+                {messages?.map((msg, index) => (
                 <div key={index}>
-                    {index === 0 && <p className="username">{msg.sender}</p>}
-                    <div className="msgDiv">
+                    <div 
+                    className={msg.sender === currentUser ? 
+                        "receverDiv" : "senderDiv"}
+                    >
                         
                         {msg.text && <p>{msg.text}</p>}
                         
@@ -136,9 +136,9 @@ export default function TextBox(props) {
             <div className="areaB">
                 <button className="enterB" onClick={enterAction}>Enter</button>
                 <input 
-                type="file" 
-                ref={fileInputRef}
-                onChange={(e) => setSelectedFile(e.target.files[0])}
+                    type="file" 
+                    ref={fileInputRef}
+                    onChange={(e) => setSelectedFile(e.target.files[0])}
                 />
             </div>
                 

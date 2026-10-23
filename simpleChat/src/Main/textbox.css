@@ -62,7 +62,7 @@
 
 /*=================================*/
 
-.msgDiv {
+.receverDiv {
     border: 0.5px solid black;
     border-radius: 1vh;
     width: fit-content;
@@ -73,9 +73,15 @@
     font-size: medium;
 }
 
-.username {
-    font-size: smaller;
-    text-align: right;
+.senderDiv {
+    border: 0.5px solid black;
+    border-radius: 1vh;
+    width: fit-content;
+    padding: 10px 15px;
+    margin: 8px;
+    margin-right: auto;
+    background-color:cadetblue;
+    font-size: medium;
 }
 
 .fileImg {
