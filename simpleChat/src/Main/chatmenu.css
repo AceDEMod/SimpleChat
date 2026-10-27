@@ -1,10 +1,12 @@
 .chatContainer {
-    width: 20em;
+    width: 20%;
+    max-height: 70%;
     margin-top: 1em;
     margin-bottom: auto;
     background-color:rgb(226, 235, 252);
     border: solid black 2px;
     border-radius: 1vh;
+    overflow: scroll;
 }
 
 /*=========================*/
@@ -29,7 +31,7 @@
 }
 
 .chatName {
-    font-size: med;
+    font-size: large;
     font-weight: bold;
 }
 

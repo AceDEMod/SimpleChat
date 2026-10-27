@@ -1,14 +1,10 @@
 import "./chatmenu.css"
-import { chat1, chat2, chat3 } from './MockChats';
+import { chat1, chat2, chat3, chat4, chat5, mychats } from './MockChats';
 
 export default function ChatMenu({ onSelectChat, currentChat, 
     setCurrentChat }) {
 
-    const myChats = [
-        { id: 1, name: "Peter", unread: 2, messages: chat1 },
-        { id: 2, name: "John", unread: 0, messages: chat2 },
-        { id: 3, name: "Alex", unread: 1, messages: chat3 }
-    ];
+    const myChats = mychats;
 
     const handleChatClick = (chat) => {
         onSelectChat(chat.messages);

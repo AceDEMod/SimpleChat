@@ -2,7 +2,7 @@ import "./textbox.css"
 import { useState, useEffect, useRef } from "react";
 
 export default function TextBox({messages, setMessages, 
-    currentUser}) {
+    currentUser, chatName, currentChat}) {
 
     const [textValue, setTextValue] = useState("");
     const [selectedFile, setSelectedFile] = useState(null);
@@ -41,6 +41,13 @@ export default function TextBox({messages, setMessages,
     const hasText = textValue.trim() !== "";
     const hasFile = selectedFile !== null;
 
+    // no input if no chat
+    if (currentChat == null ) {
+        setTextValue("");
+        setSelectedFile(null);
+        return
+    }
+
     if ((hasText && checkLen()) || hasFile) {
         
         let localFileUrl = null;
@@ -72,9 +79,11 @@ export default function TextBox({messages, setMessages,
     }
 }
 
+    //=========================================
+
     return (
         <div className="mainDiv">
-            <h1>SimpleChat</h1>
+            <h1>{chatName}</h1>
 
             {/* Screen area */}
 

@@ -28,3 +28,18 @@ export const chat3 = [
         fileType: null
     }
 ];
+
+export const chat4 = [];
+
+export const chat5 = [];
+
+// ==================================
+
+export const mychats = [
+        { id: 1, name: "Peter", unread: 2, messages: chat1 },
+        { id: 2, name: "John", unread: 0, messages: chat2 },
+        { id: 3, name: "Alex", unread: 1, messages: chat3 },
+        { id: 4, name: "empty chat", unread: 0, messages: chat4 },
+        { id: 5, name: "empty chat", unread: 0, messages: chat5 }
+    ];
+
