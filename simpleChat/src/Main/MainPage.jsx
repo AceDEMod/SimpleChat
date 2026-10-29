@@ -21,7 +21,9 @@ export default function MainPage ({setPage, currentUser}) {
     return (
         <div className="pageWrapper">
             
-            <Header/>
+            <Header
+            setPage={setPage}
+            />
             
             {/* main screen below */}
             <div className="mainContainer">

@@ -1,11 +1,12 @@
 import FirstPage from "./Registration/FirstPage"
 import MainPage from "./Main/MainPage"
+import Profile from "./Header/Profile";
 
 import { useState } from "react"
 
 export default function Router (props) {
 
-    // first || main
+    // first || main || profile
     const [page,setPage] = useState("first");
     const [currentUser, setCurrentUser] = useState("nouser");
 
@@ -14,10 +15,17 @@ export default function Router (props) {
         setPage={setPage} 
         currentUser={currentUser}
         />
-    } else {
+    } else if (page === "first") {
         return <FirstPage 
         setPage={setPage} 
         setCurrentUser={setCurrentUser}
         />
+    } else if (page === "profile") {
+        return <Profile
+        currentUser={currentUser}
+        setPage={setPage}
+        />
+    } else {
+        null
     }
 }

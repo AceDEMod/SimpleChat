@@ -1,24 +1,32 @@
 import "./styles/header.css"
 
-export default function Header (porps) {
+export default function Header ({setPage}) {
+
+    const handleNavigation = (e) => {
+        const buttonText = e.target.innerText.toLowerCase();
+        setPage(buttonText);
+    };
 
     return (
         <div className="container">
 
-            <button className="buttons">
-                <a>Profile</a>
+            <button 
+            className="buttons"
+            onClick={handleNavigation}
+            >
+                Profile
             </button>
 
             <button className="buttons">
-                <a>Friends</a>
+                Friends
             </button>
 
             <button className="buttons">
-                <a>Chat</a>
+                Chat
             </button>
 
             <button className="buttons">
-                <a>Settings</a>
+                Settings
             </button>
 
             {/* my "logo" */}
