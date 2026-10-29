@@ -1,4 +1,4 @@
-import "./chatmenu.css"
+import "./styles/chatmenu.css"
 import { chat1, chat2, chat3, chat4, chat5, mychats } from './MockChats';
 
 export default function ChatMenu({ onSelectChat, currentChat, 

@@ -7,10 +7,17 @@ export default function Router (props) {
 
     // first || main
     const [page,setPage] = useState("first");
+    const [currentUser, setCurrentUser] = useState("nouser");
 
     if (page === "main") {
-        return <MainPage setPage={setPage} />
+        return <MainPage 
+        setPage={setPage} 
+        currentUser={currentUser}
+        />
     } else {
-        return <FirstPage setPage={setPage} />
+        return <FirstPage 
+        setPage={setPage} 
+        setCurrentUser={setCurrentUser}
+        />
     }
 }

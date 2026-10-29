@@ -2,7 +2,7 @@ import "./sizings.css"
 import { useRef } from 'react';
 import { supabase } from "../supabaseClient";
 
-export default function LoginForm ({ setPage }) {
+export default function LoginForm ({ setPage, setCurrentUser }) {
     
     //==================================
     const user = useRef(null);
@@ -34,6 +34,7 @@ export default function LoginForm ({ setPage }) {
             alert("Invalid password or login failed!");
         } else {
             //console.log("Logged in successfully as:", usernameVal);
+            setCurrentUser(usernameVal)
             setPage("main"); // my router
         }
     }

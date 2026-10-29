@@ -5,18 +5,17 @@ import { useEffect, useState } from "react";
 
 import { chat1, chat2, chat3, chat4, chat5, mychats } from './MockChats.js';
 
-import "./mainpage.css"
+import "./styles/mainpage.css"
 
-export default function MainPage (props) {
+export default function MainPage ({setPage, currentUser}) {
 
     // active chat and user
     const [messages, setMessages] = useState(null);
     const [currentChat, setCurrentChat] = useState(null);
-    const currentUser = "Laze"; 
 
     const getActiveChatName = () => {
         const foundChat = mychats.find(chat => chat.id === currentChat);
-        return foundChat ? foundChat.name : "";
+        return foundChat ? foundChat.name : "no chat selected";
     };
 
     return (

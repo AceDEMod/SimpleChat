@@ -1,4 +1,4 @@
-import "./textbox.css"
+import "./styles/textbox.css"
 import { useState, useEffect, useRef } from "react";
 
 export default function TextBox({messages, setMessages, 
@@ -45,6 +45,7 @@ export default function TextBox({messages, setMessages,
     if (currentChat == null ) {
         setTextValue("");
         setSelectedFile(null);
+        console.log("username: " + currentUser)
         return
     }
 
