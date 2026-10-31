@@ -25,7 +25,7 @@ export default function Profile ({currentUser, setPage}) {
             <div className="infoBox">
                 <h1>User: {currentUser}</h1>
 
-                <p className="myElem">Number of chats:<br/>  
+                <p className="myEl">Number of chats:<br/>  
                     {activeChats} / 5
                 </p>
             </div>

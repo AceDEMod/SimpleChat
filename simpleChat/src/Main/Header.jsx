@@ -17,15 +17,24 @@ export default function Header ({setPage}) {
                 Profile
             </button>
 
-            <button className="buttons">
+            <button 
+            className="buttons"
+            onClick={handleNavigation}
+            >
                 Friends
             </button>
 
-            <button className="buttons">
+            <button 
+            className="buttons"
+            onClick={handleNavigation}
+            >
                 Chat
             </button>
 
-            <button className="buttons">
+            <button 
+            className="buttons"
+            onClick={handleNavigation}
+            >
                 Settings
             </button>
 
