@@ -1,4 +1,6 @@
 import "./stylesHeader/profile.css"
+import "./stylesHeader/default.css"
+
 import { mychats } from "./../Main/MockChats.js"
 
 import { useState, useEffect } from "react"

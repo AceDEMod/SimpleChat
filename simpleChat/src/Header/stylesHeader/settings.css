@@ -1,0 +1,8 @@
+.logOut {
+    width: 10%;
+    height: 10%;
+    margin: auto;
+    border: 1px solid black;
+    border-radius: 1em;
+    font-size: large;
+}

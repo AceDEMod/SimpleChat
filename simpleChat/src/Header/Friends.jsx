@@ -1,4 +1,5 @@
 import "./stylesHeader/friends.css"
+import "./stylesHeader/default.css"
 
 import { mychats} from "./../Main/MockChats.js"
 

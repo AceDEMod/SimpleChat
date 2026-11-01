@@ -17,7 +17,7 @@ export default function TextBox({messages, setMessages,
             "smooth" });
     };
 
-    useEffect(() => {
+    useEffect(() => {  
         scrollToBottom();
     }, [messages]);
 

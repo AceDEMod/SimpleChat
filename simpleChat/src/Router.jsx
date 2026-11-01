@@ -3,12 +3,14 @@ import MainPage from "./Main/MainPage"
 
 import Profile from "./Header/Profile";
 import Friends from "./Header/Friends"
+import Chat from "./Header/Chat";
+import Settings from "./Header/Settings";
 
 import { useState } from "react"
 
 export default function Router (props) {
 
-    // first || main || profile || friends
+    // first || main || profile || friends || chat || settings
     const [page,setPage] = useState("first");
     const [currentUser, setCurrentUser] = useState("nouser");
 
@@ -29,6 +31,14 @@ export default function Router (props) {
         />
     } else if (page === "friends") {
         return <Friends
+        setPage={setPage}
+        />
+    } else if (page === "chat") {
+        return <Chat
+        setPage={setPage}
+        />
+    } else if (page === "settings") {
+        return <Settings
         setPage={setPage}
         />
     } else {
