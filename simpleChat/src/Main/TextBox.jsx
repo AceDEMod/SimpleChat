@@ -24,7 +24,7 @@ export default function TextBox({messages, setMessages,
     // --------------------
 
     function checkLen() {
-        if (textValue.length <= 300) {
+        if (textValue.length <= 150) {
             return true;
         } else {
             //delete first message
@@ -42,10 +42,10 @@ export default function TextBox({messages, setMessages,
     const hasFile = selectedFile !== null;
 
     // no input if no chat
-    if (currentChat == null ) {
+    if (currentChat == null || chatName === "empty") {
         setTextValue("");
         setSelectedFile(null);
-        console.log("username: " + currentUser)
+        alert("Please select a non empty chat!")
         return
     }
 

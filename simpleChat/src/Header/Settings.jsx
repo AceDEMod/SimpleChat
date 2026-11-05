@@ -1,13 +1,8 @@
 import "./stylesHeader/default.css"
 import "./stylesHeader/settings.css"
+import goBackFun from "./backFun.js"
 
 export default function Settings ({ setPage }) {
-
-    // repeats in all header jsx files!
-    // also the "header" div repeats!
-    function goBack () {
-        setPage("main")
-    }
     
     return (
         <div className="wrapper">
@@ -16,7 +11,7 @@ export default function Settings ({ setPage }) {
                 <h1 className="pageName">Settings</h1>
                 <button 
                 className="backB"
-                onClick={goBack}
+                onClick={() => {goBackFun(setPage)}}
                 >Back</button>
             </div>
 

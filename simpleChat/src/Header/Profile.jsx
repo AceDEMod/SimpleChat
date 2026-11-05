@@ -1,5 +1,6 @@
 import "./stylesHeader/profile.css"
 import "./stylesHeader/default.css"
+import goBackFun from "./backFun.js"
 
 import { mychats } from "./../Main/MockChats.js"
 
@@ -10,17 +11,13 @@ export default function Profile ({currentUser, setPage}) {
     const activeChats = mychats.filter
         (chat => chat.name !== "empty chat").length
 
-    function goBack () {
-        setPage("main")
-    }
-
     return (
         <div className="wrapper">
             <div className="header">
                 <h1 className="pageName">My Profile</h1>
                 <button 
                 className="backB"
-                onClick={goBack}
+                onClick={() => {goBackFun(setPage)}}
                 >Back</button>
             </div>
 

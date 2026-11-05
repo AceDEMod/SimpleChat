@@ -1,16 +1,12 @@
 import "./stylesHeader/friends.css"
 import "./stylesHeader/default.css"
+import "./backFun.js"
+import goBackFun from "./backFun.js"
 
 import { mychats} from "./../Main/MockChats.js"
 
 export default function Friends ({ setPage }) {
 
-    // repeats in all header jsx files!
-    // also the "header" div repeats!
-    function goBack () {
-        setPage("main")
-    }
-    
     return (
         <div className="wrapper">
             
@@ -18,7 +14,7 @@ export default function Friends ({ setPage }) {
                 <h1 className="pageName">Friends</h1>
                 <button 
                 className="backB"
-                onClick={goBack}
+                onClick={() => {goBackFun(setPage)}}
                 >Back</button>
             </div>
 
@@ -27,7 +23,7 @@ export default function Friends ({ setPage }) {
 
                 <div className="friends">
                 {mychats.map((chat, index) => (
-                    chat.name !== "empty chat" ? (
+                    chat.name !== "empty" ? (
         
                     <div key={chat.id} 
                     className="myElem">

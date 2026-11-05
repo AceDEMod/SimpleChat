@@ -15,7 +15,7 @@ export default function MainPage ({setPage, currentUser}) {
 
     const getActiveChatName = () => {
         const foundChat = mychats.find(chat => chat.id === currentChat);
-        return foundChat ? foundChat.name : "no chat selected";
+        return foundChat ? foundChat.name : "no chat found";
     };
 
     return (
