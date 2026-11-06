@@ -2,7 +2,7 @@ import "./sizings.css"
 import { useRef } from 'react';
 import { supabase } from "../supabaseClient";
 
-export default function LoginForm ({ setPage, setCurrentUser }) {
+export default function LoginForm ({ setPage, setCurrentUser, setCurrUserId }) {
     
     //==================================
     const user = useRef(null);
@@ -15,7 +15,7 @@ export default function LoginForm ({ setPage, setCurrentUser }) {
 
         const { data: userData, error: lookupError } = await supabase
             .from('username_lookup')
-            .select('email')
+            .select('email, id')
             .eq('username', usernameVal)
             .maybeSingle();
 
@@ -31,10 +31,11 @@ export default function LoginForm ({ setPage, setCurrentUser }) {
 
         if (error) {
             //console.log("Login error:", error.message);
-            alert("Invalid password or login failed!");
+            alert("Invalid Information");
         } else {
             //console.log("Logged in successfully as:", usernameVal);
             setCurrentUser(usernameVal)
+            setCurrUserId(userData.id)
             setPage("main"); // my router
         }
     }

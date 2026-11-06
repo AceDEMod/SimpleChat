@@ -6,6 +6,7 @@ import Friends from "./Header/Friends"
 import Chat from "./Header/Chat";
 import Settings from "./Header/Settings";
 
+import { mychats } from "./Main/MockChats"; 
 import { useState } from "react"
 
 export default function Router (props) {
@@ -13,6 +14,9 @@ export default function Router (props) {
     // first || main || profile || friends || chat || settings
     const [page,setPage] = useState("first");
     const [currentUser, setCurrentUser] = useState("nouser");
+    const [currUserId, setCurrUserId] = useState(null)
+
+    
 
     if (page === "main") {
         return <MainPage 
@@ -23,10 +27,12 @@ export default function Router (props) {
         return <FirstPage 
         setPage={setPage} 
         setCurrentUser={setCurrentUser}
+        setCurrUserId={setCurrUserId}
         />
     } else if (page === "profile") {
         return <Profile
         currentUser={currentUser}
+        currUserId={currUserId}
         setPage={setPage}
         />
     } else if (page === "friends") {

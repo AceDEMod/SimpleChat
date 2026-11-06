@@ -3,7 +3,7 @@ import LoginForm from "./LoginForm.jsx"
 import RegisterForm from "./RegisterForm.jsx";
 import { useState } from 'react';
 
-export default function FirstPage ( {setPage, setCurrentUser} ) {
+export default function FirstPage ( {setPage, setCurrentUser, setCurrUserId} ) {
     // funkcii tuka
 
     // "log" || "reg"
@@ -28,6 +28,7 @@ export default function FirstPage ( {setPage, setCurrentUser} ) {
                             <LoginForm 
                             setPage={setPage}
                             setCurrentUser={setCurrentUser}
+                            setCurrUserId={setCurrUserId}
                             />
                         ) : (
                             <RegisterForm setPage={setPage}/>

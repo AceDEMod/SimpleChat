@@ -37,6 +37,22 @@ export default function Friends ({ setPage }) {
                     )
                 ))}
                 </div>
+
+                <div>
+                    <form className="friendForm">
+                        <label className="friendForm-label">Friend's Username:</label>
+                        <input 
+                        type="text"
+                        className="friendForm-input"
+                        ></input>
+                        <br/>
+                        <label className="friendForm-label">His Friend Code:</label>
+                        <input 
+                        type="text"
+                        className="friendForm-input"
+                        ></input>
+                    </form>
+                </div>
             </div>
 
         </div>
