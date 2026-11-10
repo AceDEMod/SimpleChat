@@ -1,0 +1,88 @@
+import { useState, useEffect, useCallback } from 'react';
+import { supabase } from '../lib/supabaseClient';
+
+export function useFetchChats(currUserId) {
+  const [chats, setChats] = useState([
+    { id: 1, name: "empty", unread: 0, messages: [], databaseId: null },
+    { id: 2, name: "empty", unread: 0, messages: [], databaseId: null },
+    { id: 3, name: "empty", unread: 0, messages: [], databaseId: null },
+    { id: 4, name: "empty", unread: 0, messages: [], databaseId: null },
+    { id: 5, name: "empty", unread: 0, messages: [], databaseId: null },
+  ]);
+  const [loading, setLoading] = useState(true);
+
+  // Renamed inner function to loadChats to avoid shadowing the hook name
+  const loadChats = useCallback(async () => {
+    if (!currUserId) {
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+
+    const { data: dbChats, error } = await supabase
+      .from('chats')
+      .select(`
+        id,
+        user1_id,
+        user2_id,
+        created_at,
+        user1_last_read_at,
+        user2_last_read_at,
+        messages (
+          id,
+          chat_id,
+          sender_id,
+          content,
+          media_url,
+          media_type,
+          created_at
+        )
+      `)
+      .or(`user1_id.eq.${currUserId},user2_id.eq.${currUserId}`)
+      .order('created_at', { ascending: false })
+      .limit(5);
+
+    if (error) {
+      console.error('Error fetching chats:', error.message);
+      setLoading(false);
+      return;
+    }
+
+    const fixedSlots = Array.from({ length: 5 }, (_, index) => {
+      const chatData = dbChats?.[index];
+
+      if (chatData) {
+        const otherUserId =
+          chatData.user1_id === currUserId
+            ? chatData.user2_id
+            : chatData.user1_id;
+
+        return {
+          id: index + 1,
+          name: `User ${otherUserId.slice(0, 6)}`,
+          unread: 0,
+          messages: chatData.messages || [],
+          databaseId: chatData.id,
+        };
+      }
+
+      return {
+        id: index + 1,
+        name: "empty",
+        unread: 0,
+        messages: [],
+        databaseId: null,
+      };
+    });
+
+    setChats(fixedSlots);
+    setLoading(false);
+  }, [currUserId]);
+
+  useEffect(() => {
+    loadChats();
+  }, [loadChats]);
+
+  return { chats, loading, refreshChats: loadChats };
+}

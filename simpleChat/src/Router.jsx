@@ -7,16 +7,43 @@ import Chat from "./Header/Chat";
 import Settings from "./Header/Settings";
 
 import { mychats } from "./Main/MockChats"; 
-import { useState } from "react"
+import { useState, useEffect } from "react"
+
+import { supabase } from "./supabaseClient"
 
 export default function Router (props) {
 
     // first || main || profile || friends || chat || settings
     const [page,setPage] = useState("first");
+
     const [currentUser, setCurrentUser] = useState("nouser");
     const [currUserId, setCurrUserId] = useState(null)
+    const [friendCode, setFriendCode] = useState("Loading...");
 
+    // Fetch friend code on mount / when currUserId changes
+        useEffect(() => {
+            const getMyFriendCode = async () => {
+                if (!currUserId) {
+                    return
+                }
     
+                const { data, error } = await supabase
+                    .from('user_codes')
+                    .select('friend_code')
+                    .eq('user_id', currUserId)
+                    .single();
+    
+                if (error) {
+                    setFriendCode("Error fetching friend code!");
+                } else {
+                    setFriendCode(data.friend_code);
+                }
+            };
+    
+            getMyFriendCode();
+        }, [currUserId]);
+    
+    //===========================================
 
     if (page === "main") {
         return <MainPage 
@@ -32,12 +59,13 @@ export default function Router (props) {
     } else if (page === "profile") {
         return <Profile
         currentUser={currentUser}
-        currUserId={currUserId}
+        friendCode={friendCode}
         setPage={setPage}
         />
     } else if (page === "friends") {
         return <Friends
         setPage={setPage}
+        currUserId={currUserId}
         />
     } else if (page === "chat") {
         return <Chat
