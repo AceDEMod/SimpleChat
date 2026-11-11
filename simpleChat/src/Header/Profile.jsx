@@ -2,14 +2,14 @@ import "./stylesHeader/profile.css"
 import "./stylesHeader/default.css"
 import goBackFun from "./backFun.js"
 
-import { mychats } from "./../Main/MockChats.js"
+//import { mychats } from "./../Main/MockChats.js" // for testing!
 
 import { useState, useEffect } from "react"
 
-export default function Profile ({currentUser, setPage, friendCode}) {
+export default function Profile ({currentUser, setPage, friendCode, mychats}) {
 
     const activeChats = mychats.filter
-        (chat => chat.name !== "empty chat").length
+        (chat => chat.name !== "empty").length
 
     return (
         <div className="wrapper">

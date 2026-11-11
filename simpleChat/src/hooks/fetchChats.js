@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { supabase } from '../lib/supabaseClient';
+import { supabase } from '../supabaseClient'; // Adjust path to your Supabase client
 
 export function useFetchChats(currUserId) {
   const [chats, setChats] = useState([
@@ -11,7 +11,6 @@ export function useFetchChats(currUserId) {
   ]);
   const [loading, setLoading] = useState(true);
 
-  // Renamed inner function to loadChats to avoid shadowing the hook name
   const loadChats = useCallback(async () => {
     if (!currUserId) {
       setLoading(false);
@@ -20,6 +19,7 @@ export function useFetchChats(currUserId) {
 
     setLoading(true);
 
+    // 1. Query user's active chats (up to 5)
     const { data: dbChats, error } = await supabase
       .from('chats')
       .select(`
@@ -49,32 +49,43 @@ export function useFetchChats(currUserId) {
       return;
     }
 
-    const fixedSlots = Array.from({ length: 5 }, (_, index) => {
-      const chatData = dbChats?.[index];
+    const fixedSlots = await Promise.all(
+      Array.from({ length: 5 }, async (_, index) => {
+        const chatData = dbChats?.[index];
 
-      if (chatData) {
-        const otherUserId =
-          chatData.user1_id === currUserId
-            ? chatData.user2_id
-            : chatData.user1_id;
+        if (chatData) {
+          const otherUserId =
+            chatData.user1_id === currUserId
+              ? chatData.user2_id
+              : chatData.user1_id;
+
+          // Query username_lookup table for the other user's username
+          const { data: userData } = await supabase
+            .from('username_lookup')
+            .select('username')
+            .eq('id', otherUserId)
+            .single();
+
+          const username = userData?.username || `User ${otherUserId.slice(0, 6)}`;
+
+          return {
+            id: index + 1,
+            name: username,
+            unread: 0,
+            messages: chatData.messages || [],
+            databaseId: chatData.id,
+          };
+        }
 
         return {
           id: index + 1,
-          name: `User ${otherUserId.slice(0, 6)}`,
+          name: "empty",
           unread: 0,
-          messages: chatData.messages || [],
-          databaseId: chatData.id,
+          messages: [],
+          databaseId: null,
         };
-      }
-
-      return {
-        id: index + 1,
-        name: "empty",
-        unread: 0,
-        messages: [],
-        databaseId: null,
-      };
-    });
+      })
+    );
 
     setChats(fixedSlots);
     setLoading(false);

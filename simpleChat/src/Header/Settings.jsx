@@ -16,7 +16,6 @@ export default function Settings ({ setPage }) {
             </div>
 
             <div className="infoBox">
-                <h1>Edit profile here!</h1>
 
                 <button 
                 className="logOut"

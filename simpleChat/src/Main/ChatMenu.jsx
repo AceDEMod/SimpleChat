@@ -1,8 +1,9 @@
 import "./styles/chatmenu.css"
-import { mychats } from './MockChats';
+//import { mychats } from './MockChats';
+// for testing only!
 
 export default function ChatMenu({ onSelectChat, currentChat, 
-    setCurrentChat }) {
+    setCurrentChat, mychats }) {
 
     const myChats = mychats;
 

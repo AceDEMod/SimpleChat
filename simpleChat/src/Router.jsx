@@ -6,7 +6,8 @@ import Friends from "./Header/Friends"
 import Chat from "./Header/Chat";
 import Settings from "./Header/Settings";
 
-import { mychats } from "./Main/MockChats"; 
+import { mychats } from "./Main/MockChats"; // for testing uses
+import { useFetchChats } from './hooks/fetchChats'; // the real deal
 import { useState, useEffect } from "react"
 
 import { supabase } from "./supabaseClient"
@@ -20,6 +21,11 @@ export default function Router (props) {
     const [currUserId, setCurrUserId] = useState(null)
     const [friendCode, setFriendCode] = useState("Loading...");
 
+    // Initialize your hook to fetch active chats and handle the 5-slot structure
+    const { chats, loading, refreshChats } = useFetchChats(currUserId);
+
+    //==============================================
+    //==============================================
     // Fetch friend code on mount / when currUserId changes
         useEffect(() => {
             const getMyFriendCode = async () => {
@@ -49,6 +55,7 @@ export default function Router (props) {
         return <MainPage 
         setPage={setPage} 
         currentUser={currentUser}
+        mychats={chats}
         />
     } else if (page === "first") {
         return <FirstPage 
@@ -61,11 +68,13 @@ export default function Router (props) {
         currentUser={currentUser}
         friendCode={friendCode}
         setPage={setPage}
+        mychats={chats}
         />
     } else if (page === "friends") {
         return <Friends
         setPage={setPage}
         currUserId={currUserId}
+        mychats={chats}
         />
     } else if (page === "chat") {
         return <Chat
