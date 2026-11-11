@@ -2,7 +2,7 @@ import "./styles/textbox.css"
 import { useState, useEffect, useRef } from "react";
 
 export default function TextBox({messages, setMessages, 
-    currentUser, chatName, currentChat}) {
+    currentUser, chatName, currentChat, currUserId}) {
 
     const [textValue, setTextValue] = useState("");
     const [selectedFile, setSelectedFile] = useState(null);
@@ -62,7 +62,7 @@ export default function TextBox({messages, setMessages,
         }
 
         const newMessage = {
-            sender: currentUser,
+            sender: currUserId,
             text: textValue,
             fileUrl: localFileUrl,
             fileName: fileName,
@@ -70,6 +70,7 @@ export default function TextBox({messages, setMessages,
         };
 
         setMessages([...messages, newMessage]);
+        // sending messages here ^^^^
 
         setTextValue("");
         setSelectedFile(null);
@@ -92,7 +93,7 @@ export default function TextBox({messages, setMessages,
                 {messages?.map((msg, index) => (
                 <div key={index}>
                     <div 
-                    className={msg.sender === currentUser ? 
+                    className={msg.sender === currUserId ? 
                         "receverDiv" : "senderDiv"}
                     >
                         

@@ -19,7 +19,7 @@ export function useFetchChats(currUserId) {
 
     setLoading(true);
 
-    // 1. Query user's active chats (up to 5)
+    // Query user's active chats (up to 5)
     const { data: dbChats, error } = await supabase
       .from('chats')
       .select(`

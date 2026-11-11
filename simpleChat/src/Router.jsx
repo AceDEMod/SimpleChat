@@ -56,6 +56,7 @@ export default function Router (props) {
         setPage={setPage} 
         currentUser={currentUser}
         mychats={chats}
+        currUserId={currUserId}
         />
     } else if (page === "first") {
         return <FirstPage 
