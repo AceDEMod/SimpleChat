@@ -8,6 +8,8 @@ export default function ChatMenu({ onSelectChat, currentChat,
     const myChats = mychats;
 
     const handleChatClick = (chat) => {
+        // add here changes to chat??
+        
         onSelectChat(chat.messages);
         setCurrentChat(chat.id); 
     };

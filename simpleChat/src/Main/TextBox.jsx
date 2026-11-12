@@ -62,11 +62,12 @@ export default function TextBox({messages, setMessages,
         }
 
         const newMessage = {
-            sender: currUserId,
-            text: textValue,
-            fileUrl: localFileUrl,
-            fileName: fileName,
-            fileType: fileType
+            chat_id: currentChat,
+            sender_id: currUserId,
+            content: textValue,
+            media_url: localFileUrl , // add fileUrl
+            //fileName: fileName,
+            media_type: fileType
         };
 
         setMessages([...messages, newMessage]);
@@ -93,28 +94,28 @@ export default function TextBox({messages, setMessages,
                 {messages?.map((msg, index) => (
                 <div key={index}>
                     <div 
-                    className={msg.sender === currUserId ? 
+                    className={msg.sender_id === currUserId ? 
                         "receverDiv" : "senderDiv"}
                     >
                         
-                        {msg.text && <p>{msg.text}</p>}
+                        {msg.content && <p>{msg.content}</p>}
                         
-                        {msg.fileUrl && (
+                        {msg.media_url && (
                         <div>
-                            {msg.fileType 
-                            && msg.fileType.startsWith("image/") ? 
+                            {msg.media_tuploadedFileUrlype 
+                            && msg.media_type.startsWith("image/") ? 
                             (
                                 <img 
-                                src={msg.fileUrl} 
+                                src={msg.media_url} 
                                 alt="upload preview" 
                                 className="fileImg" 
                                 />
                             ) : (
                                 <a 
-                                href={msg.fileUrl} 
+                                href={msg.media_url} 
                                 target="_blank" 
                                 rel="noopener noreferrer">
-                                    📄 {msg.fileName}
+                                    📄 File
                                 </a>
                             )}
                         </div>
