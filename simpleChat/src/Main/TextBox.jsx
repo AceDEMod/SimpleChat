@@ -36,7 +36,7 @@ export default function TextBox({messages, setMessages,
         }
     }
 
-    // ----------------------
+    // ===================================
 
     // enter message function:
     async function enterAction() {
@@ -50,7 +50,7 @@ export default function TextBox({messages, setMessages,
         alert("Please select a non empty chat!")
         return
     }
-    //=============================
+    //-----------------------
 
     if ((hasText && checkLen()) || hasFile) {
         
@@ -67,7 +67,7 @@ export default function TextBox({messages, setMessages,
         // get current chat database Id:
         const activeChat = mychats.find((chat) => chat.id === currentChat);
 
-        // Safety guard in case the slot isn't found or has no databaseId
+        // safety guard 
         if (!activeChat || !activeChat.databaseId) {
             alert("Invalid chat selected!");
             return;
@@ -83,7 +83,7 @@ export default function TextBox({messages, setMessages,
             media_type: fileType
         };
 
-        // 1. Optimistically update UI right away ( localy! )
+        // update UI right away ( localy! )
         setMessages((prev) => [...prev, newMessage]);
 
         setTextValue("");
@@ -93,8 +93,8 @@ export default function TextBox({messages, setMessages,
             fileInputRef.current.value = "";
         }
 
-        // ===========
-        // 3. Send message to Supabase
+        // ----------------------------
+        // send to Supabase
         const { error } = await supabase
             .from("messages")
             .insert([newMessage]);
@@ -105,7 +105,7 @@ export default function TextBox({messages, setMessages,
             return;
         }
 
-        // 4. Reload chats so all slots sync with the database
+        // reload chats 
         if (refreshChats) {
             await refreshChats();
         }

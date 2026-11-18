@@ -1,6 +1,8 @@
+// main pages
 import FirstPage from "./Registration/FirstPage"
 import MainPage from "./Main/MainPage"
 
+// header pages
 import Profile from "./Header/Profile";
 import Friends from "./Header/Friends"
 import Chat from "./Header/Chat";
@@ -8,6 +10,8 @@ import Settings from "./Header/Settings";
 
 import { mychats } from "./Main/MockChats"; // for testing uses
 import { useFetchChats } from './hooks/fetchChats'; // the real deal
+import { useMessageListener } from "./hooks/useMessageListner";
+
 import { useState, useEffect } from "react"
 
 import { supabase } from "./supabaseClient"
@@ -21,9 +25,12 @@ export default function Router (props) {
     const [currUserId, setCurrUserId] = useState(null)
     const [friendCode, setFriendCode] = useState("Loading...");
 
+    //==============================================
     // Initialize your hook to fetch active chats and handle the 5-slot structure
     const { chats, loading, refreshChats } = useFetchChats(currUserId);
 
+    // Starts the Realtime listener in the background
+    useMessageListener(currUserId, refreshChats);
     //==============================================
     //==============================================
     // Fetch friend code on mount / when currUserId changes

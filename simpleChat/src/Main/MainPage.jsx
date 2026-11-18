@@ -13,10 +13,22 @@ export default function MainPage ({setPage, currentUser, mychats, currUserId, re
     const [messages, setMessages] = useState(null);
     const [currentChat, setCurrentChat] = useState(null);
 
+    //=============================================
     const getActiveChatName = () => {
         const foundChat = mychats.find(chat => chat.id === currentChat);
         return foundChat ? foundChat.name : "no chat found";
     };
+
+    // -----------------------
+
+    // update chats if new message!
+    useEffect(() => {
+        if (currentChat && mychats[currentChat - 1]) {
+            setMessages(mychats[currentChat - 1].messages);
+        }
+    }, [mychats, currentChat]);
+
+    //=============================================
 
     return (
         <div className="pageWrapper">
