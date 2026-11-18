@@ -84,6 +84,7 @@ export default function Router (props) {
         setPage={setPage}
         currUserId={currUserId}
         mychats={chats}
+        refreshChats={refreshChats}
         />
     } else if (page === "chat") {
         return <Chat

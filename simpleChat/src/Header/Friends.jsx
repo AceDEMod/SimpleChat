@@ -9,7 +9,8 @@ import { useState, useRef } from "react"
 import { addByFriendCode } from "../hooks/addByFriendCode.js"; 
 
 // chats and refreshChats not implemented =========== !!!
-export default function Friends ({ setPage, currUserId, chats, refreshChats, mychats }) {
+export default function Friends ({ setPage, currUserId, chats,
+     mychats, refreshChats }) {
 
     const usernameRef = useRef(null);
     const codeRef = useRef(null);
@@ -31,16 +32,17 @@ export default function Friends ({ setPage, currUserId, chats, refreshChats, myc
 
         const result = await addByFriendCode(currUserId, username.trim(), friendCode.trim());
 
+        // friend added
         if (result.success) {
             // Reset inputs after adding
             if (usernameRef.current) usernameRef.current.value = "";
             if (codeRef.current) codeRef.current.value = "";
-            alert("result.success has fired, yay!?")
+            alert("Friend Added")
 
-            // if (refreshChats) {
-            //     await refreshChats();
-            // }
-            } 
+            if (refreshChats) {
+                await refreshChats();
+            }
+        } 
         else {
             setErrorMsg(result.error);
             alert("Server Error")

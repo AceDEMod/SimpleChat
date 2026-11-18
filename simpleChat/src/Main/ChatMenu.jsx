@@ -19,7 +19,9 @@ export default function ChatMenu({ onSelectChat, currentChat,
             {myChats.map((chat) => (
                     <button key={chat.id} 
                     className = {chat.id === currentChat ? 
-                        "selectedChatItem" : "chatItem"}
+                        "selectedChatItem" : 
+                    chat.name === "empty" ?
+                        "chatItem" : "chatItem2"}
                     onClick={() => handleChatClick(chat)}
                     >
 

@@ -18,6 +18,17 @@
     border: solid black 1px;
     border-radius: 1em;
     overflow: scroll;
+    background-color: gainsboro;
+}
+
+.chatItem2 {
+    display: flexbox;
+    width: 90%;
+    margin: 1em;
+    border: solid black 1px;
+    border-radius: 1em;
+    overflow: scroll;
+    background-color: white;
 }
 
 .selectedChatItem {
