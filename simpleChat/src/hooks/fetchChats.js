@@ -21,27 +21,28 @@ export function useFetchChats(currUserId) {
 
     // Query user's active chats (up to 5)
     const { data: dbChats, error } = await supabase
-      .from('chats')
-      .select(`
+    .from('chats')
+    .select(`
+      id,
+      user1_id,
+      user2_id,
+      created_at,
+      user1_last_read_at,
+      user2_last_read_at,
+      messages (
         id,
-        user1_id,
-        user2_id,
-        created_at,
-        user1_last_read_at,
-        user2_last_read_at,
-        messages (
-          id,
-          chat_id,
-          sender_id,
-          content,
-          media_url,
-          media_type,
-          created_at
-        )
-      `)
-      .or(`user1_id.eq.${currUserId},user2_id.eq.${currUserId}`)
-      .order('created_at', { ascending: false })
-      .limit(5);
+        chat_id,
+        sender_id,
+        content,
+        media_url,
+        media_type,
+        created_at
+      )
+    `)
+    .or(`user1_id.eq.${currUserId},user2_id.eq.${currUserId}`)
+    .order('created_at', { ascending: false }) // Sorts the 5 chat slots (newest chat first)
+    .order('created_at', { referencedTable: 'messages', ascending: true }) // Sorts messages inside each chat (oldest to newest)
+    .limit(5);
 
     if (error) {
       console.error('Error fetching chats:', error.message);
