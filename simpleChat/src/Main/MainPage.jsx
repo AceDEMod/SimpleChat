@@ -7,7 +7,7 @@ import { chat1, chat2, chat3, chat4, chat5 } from './MockChats.js'; // also mych
 
 import "./styles/mainpage.css"
 
-export default function MainPage ({setPage, currentUser, mychats, currUserId}) {
+export default function MainPage ({setPage, currentUser, mychats, currUserId, refreshChats}) {
 
     // active chat and user
     const [messages, setMessages] = useState(null);
@@ -42,7 +42,10 @@ export default function MainPage ({setPage, currentUser, mychats, currUserId}) {
                         currentUser={currentUser}
                         chatName={getActiveChatName()}
                         currentChat={currentChat}
-                        currUserId={currUserId}/>
+                        currUserId={currUserId}
+                        refreshChats={refreshChats}
+                        mychats={mychats}
+                        />
                 </div>
             
             </div>

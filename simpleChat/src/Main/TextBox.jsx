@@ -1,8 +1,10 @@
 import "./styles/textbox.css"
 import { useState, useEffect, useRef } from "react";
 
+import { supabase } from "../supabaseClient";
+
 export default function TextBox({messages, setMessages, 
-    currentUser, chatName, currentChat, currUserId}) {
+    currentUser, chatName, currentChat, currUserId, refreshChats, mychats}) {
 
     const [textValue, setTextValue] = useState("");
     const [selectedFile, setSelectedFile] = useState(null);
@@ -37,17 +39,18 @@ export default function TextBox({messages, setMessages,
     // ----------------------
 
     // enter message function:
-    function enterAction() {
+    async function enterAction() {
     const hasText = textValue.trim() !== "";
     const hasFile = selectedFile !== null;
 
-    // no input if no chat
+    // no input if no chat ========
     if (currentChat == null || chatName === "empty") {
         setTextValue("");
         setSelectedFile(null);
         alert("Please select a non empty chat!")
         return
     }
+    //=============================
 
     if ((hasText && checkLen()) || hasFile) {
         
@@ -61,8 +64,18 @@ export default function TextBox({messages, setMessages,
             fileType = selectedFile.type;
         }
 
+        // get current chat database Id:
+        const activeChat = mychats.find((chat) => chat.id === currentChat);
+
+        // Safety guard in case the slot isn't found or has no databaseId
+        if (!activeChat || !activeChat.databaseId) {
+            alert("Invalid chat selected!");
+            return;
+        }
+
+        // message block
         const newMessage = {
-            chat_id: currentChat,
+            chat_id: activeChat.databaseId,
             sender_id: currUserId,
             content: textValue,
             media_url: localFileUrl , // add fileUrl
@@ -70,14 +83,31 @@ export default function TextBox({messages, setMessages,
             media_type: fileType
         };
 
-        setMessages([...messages, newMessage]);
-        // sending messages here ^^^^
+        // 1. Optimistically update UI right away ( localy! )
+        setMessages((prev) => [...prev, newMessage]);
 
         setTextValue("");
         setSelectedFile(null);
 
         if (fileInputRef.current) {
             fileInputRef.current.value = "";
+        }
+
+        // ===========
+        // 3. Send message to Supabase
+        const { error } = await supabase
+            .from("messages")
+            .insert([newMessage]);
+
+        if (error) {
+            console.error("Error sending message:", error.message);
+            alert("Failed to send message: " + error.message);
+            return;
+        }
+
+        // 4. Reload chats so all slots sync with the database
+        if (refreshChats) {
+            await refreshChats();
         }
     }
 }
