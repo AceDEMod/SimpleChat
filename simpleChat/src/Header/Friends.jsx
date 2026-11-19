@@ -3,12 +3,9 @@ import "./stylesHeader/default.css"
 import "./backFun.js"
 import goBackFun from "./backFun.js"
 
-//import { mychats } from "./../Main/MockChats.js" // for testing
-
 import { useState, useRef } from "react"
 import { addByFriendCode } from "../hooks/addByFriendCode.js"; 
 
-// chats and refreshChats not implemented =========== !!!
 export default function Friends ({ setPage, currUserId, chats,
      mychats, refreshChats }) {
 

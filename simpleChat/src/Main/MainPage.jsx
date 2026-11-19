@@ -3,8 +3,6 @@ import ChatMenu from "./ChatMenu";
 import Header from "./Header";
 import { useEffect, useState } from "react";
 
-import { chat1, chat2, chat3, chat4, chat5 } from './MockChats.js'; // also mychats for testing
-
 import "./styles/mainpage.css"
 
 export default function MainPage ({setPage, currentUser, mychats, currUserId, refreshChats}) {
@@ -44,6 +42,7 @@ export default function MainPage ({setPage, currentUser, mychats, currUserId, re
                         setMessages(selectedChatData)}
                     currentChat={currentChat}
                     setCurrentChat={setCurrentChat}
+                    currUserId={currUserId}
                     mychats={mychats}
                 />
             

@@ -1,22 +1,16 @@
 import "./styles/chatmenu.css"
-//import { mychats } from './MockChats';
-// for testing only!
 
 export default function ChatMenu({ onSelectChat, currentChat, 
-    setCurrentChat, mychats }) {
-
-    const myChats = mychats;
+    setCurrentChat, currUserId ,mychats }) {
 
     const handleChatClick = (chat) => {
-        // add here changes to chat??
-        
         onSelectChat(chat.messages);
         setCurrentChat(chat.id); 
     };
 
     return (
         <div className="chatContainer">
-            {myChats.map((chat) => (
+            {mychats.map((chat) => (
                     <button key={chat.id} 
                     className = {chat.id === currentChat ? 
                         "selectedChatItem" : 

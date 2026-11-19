@@ -8,7 +8,6 @@ import Friends from "./Header/Friends"
 import Chat from "./Header/Chat";
 import Settings from "./Header/Settings";
 
-import { mychats } from "./Main/MockChats"; // for testing uses
 import { useFetchChats } from './hooks/fetchChats'; // the real deal
 import { useMessageListener } from "./hooks/useMessageListner";
 
@@ -32,6 +31,15 @@ export default function Router (props) {
     // Starts the Realtime listener in the background
     useMessageListener(currUserId, refreshChats);
     //==============================================
+
+    //reset data for log in
+    function resetParametersForLogout() {
+        // reset user data
+        setCurrUserId(null)
+        setCurrentUser("nouser")
+        setFriendCode("Loading ...")
+    }
+
     //==============================================
     // Fetch friend code on mount / when currUserId changes
         useEffect(() => {
@@ -93,6 +101,7 @@ export default function Router (props) {
     } else if (page === "settings") {
         return <Settings
         setPage={setPage}
+        resetParametersForLogout={resetParametersForLogout}
         />
     } else {
         setPage("main")

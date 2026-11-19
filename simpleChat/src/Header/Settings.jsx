@@ -2,7 +2,7 @@ import "./stylesHeader/default.css"
 import "./stylesHeader/settings.css"
 import goBackFun from "./backFun.js"
 
-export default function Settings ({ setPage }) {
+export default function Settings ({ setPage, resetParametersForLogout }) {
     
     return (
         <div className="wrapper">
@@ -11,7 +11,7 @@ export default function Settings ({ setPage }) {
                 <h1 className="pageName">Settings</h1>
                 <button 
                 className="backB"
-                onClick={() => {goBackFun(setPage)}}
+                onClick={() => {goBackFun(setPage), resetParametersForLogout}}
                 >Back</button>
             </div>
 

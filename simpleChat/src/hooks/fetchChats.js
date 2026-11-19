@@ -12,12 +12,21 @@ export function useFetchChats(currUserId) {
   const [loading, setLoading] = useState(true);
 
   const loadChats = useCallback(async () => {
-    if (!currUserId) {
+      if (!currUserId) {
       setLoading(false);
       return;
     }
 
     setLoading(true);
+
+    // reset old chats
+    setChats([
+        { id: 1, name: "empty", unread: 0, messages: [], databaseId: null },
+        { id: 2, name: "empty", unread: 0, messages: [], databaseId: null },
+        { id: 3, name: "empty", unread: 0, messages: [], databaseId: null },
+        { id: 4, name: "empty", unread: 0, messages: [], databaseId: null },
+        { id: 5, name: "empty", unread: 0, messages: [], databaseId: null },
+      ]);
 
     // Query user's active chats (up to 5)
     const { data: dbChats, error } = await supabase
