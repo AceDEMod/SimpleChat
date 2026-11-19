@@ -97,6 +97,8 @@ export default function Router (props) {
     } else if (page === "chat") {
         return <Chat
         setPage={setPage}
+        mychats={chats}
+        refreshChats={refreshChats}
         />
     } else if (page === "settings") {
         return <Settings

@@ -49,7 +49,7 @@ export function useFetchChats(currUserId) {
       )
     `)
     .or(`user1_id.eq.${currUserId},user2_id.eq.${currUserId}`)
-    .order('created_at', { ascending: false }) // Sorts the 5 chat slots (newest chat first)
+    .order('created_at', { ascending: true }) // Sorts the 5 chat slots (newest chat first)
     .order('created_at', { referencedTable: 'messages', ascending: true }) // Sorts messages inside each chat (oldest to newest)
     .limit(5);
 

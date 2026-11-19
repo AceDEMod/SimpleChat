@@ -1,0 +1,25 @@
+.myElement {
+    margin: 1em;
+    width: 10em;
+    height: 8em;
+    border: solid black 1px;
+    border-radius: 1em;
+    text-align: center;
+    font-size: larger;
+    text-align: center;
+
+}
+
+.friends {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 6%;
+    margin-bottom: 2em;
+}
+
+.removeB {
+    width: 75%;
+    height: 4em;
+    border-radius: 1em;
+}
