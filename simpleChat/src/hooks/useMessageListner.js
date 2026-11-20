@@ -37,10 +37,22 @@ export function useMessageListener(currUserId, refreshChats) {
           }
         }
       )
-      .subscribe();
+      // get newest created chat
+      .on(
+                "postgres_changes",
+                {
+                    event: "*",
+                    schema: "public",
+                    table: "chats",
+                },
+                () => {
+                    refreshChats();
+                }
+            )
+            .subscribe();
 
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [currUserId, refreshChats]);
+        return () => {
+            supabase.removeChannel(channel);
+        };
+    }, [currUserId]);
 }

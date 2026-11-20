@@ -25,23 +25,21 @@ export default function Router (props) {
     const [friendCode, setFriendCode] = useState("Loading...");
 
     //==============================================
-    // Initialize your hook to fetch active chats and handle the 5-slot structure
     const { chats, loading, refreshChats } = useFetchChats(currUserId);
 
-    // Starts the Realtime listener in the background
+    // starts the Realtime listener in the background
     useMessageListener(currUserId, refreshChats);
     //==============================================
 
-    //reset data for log in
+    // reset user data
     function resetParametersForLogout() {
-        // reset user data
         setCurrUserId(null)
         setCurrentUser("nouser")
         setFriendCode("Loading ...")
     }
 
     //==============================================
-    // Fetch friend code on mount / when currUserId changes
+    // fetch friend code on mount / when currUserId changes
         useEffect(() => {
             const getMyFriendCode = async () => {
                 if (!currUserId) {
@@ -63,7 +61,7 @@ export default function Router (props) {
     
             getMyFriendCode();
         }, [currUserId]);
-    
+
     //===========================================
 
     if (page === "main") {
