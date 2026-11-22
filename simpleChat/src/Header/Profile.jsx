@@ -2,11 +2,10 @@ import "./stylesHeader/profile.css"
 import "./stylesHeader/default.css"
 import goBackFun from "./backFun.js"
 
-//import { mychats } from "./../Main/MockChats.js" // for testing!
-
 import { useState, useEffect } from "react"
 
-export default function Profile ({currentUser, setPage, friendCode, mychats}) {
+export default function Profile ({currentUser, setPage, friendCode, 
+    mychats, regenerateFriendCode}) {
 
     const activeChats = mychats.filter
         (chat => chat.name !== "empty").length
@@ -31,6 +30,11 @@ export default function Profile ({currentUser, setPage, friendCode, mychats}) {
                 <p className="myEl">My Friend Code:<br/>  
                     {friendCode}
                 </p>
+
+                <button
+                className="newCode"
+                onClick={() => {regenerateFriendCode()}}
+                >Get New Friend Code!</button>
             </div>
         </div>
     )

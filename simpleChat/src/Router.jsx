@@ -62,6 +62,27 @@ export default function Router (props) {
             getMyFriendCode();
         }, [currUserId]);
 
+        // Generate a new friend code ---------------
+
+        async function regenerateFriendCode() {
+         
+            const newCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+
+            const { data, error } = await supabase
+                .from("user_codes")
+                .update({ friend_code: newCode })
+                .eq("user_id", currUserId)
+                .select("friend_code")
+                .single();
+
+            if (error) {
+                alert("Failed to update friend code!");
+            } else {
+                alert("New Friend Code Generated!")
+                setFriendCode(data.friend_code);
+            }
+        }
+
     //===========================================
 
     if (page === "main") {
@@ -84,6 +105,7 @@ export default function Router (props) {
         friendCode={friendCode}
         setPage={setPage}
         mychats={chats}
+        regenerateFriendCode={regenerateFriendCode}
         />
     } else if (page === "friends") {
         return <Friends
