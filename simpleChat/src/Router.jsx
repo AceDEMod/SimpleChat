@@ -8,11 +8,12 @@ import Friends from "./Header/Friends"
 import Chat from "./Header/Chat";
 import Settings from "./Header/Settings";
 
-import { useFetchChats } from './hooks/fetchChats'; // the real deal
+// hooks
+import { useFetchChats } from './hooks/fetchChats'; 
 import { useMessageListener } from "./hooks/useMessageListner";
+import { useFriendCode } from "./hooks/useFriendCode";
 
 import { useState, useEffect } from "react"
-
 import { supabase } from "./supabaseClient"
 
 export default function Router (props) {
@@ -21,69 +22,22 @@ export default function Router (props) {
     const [page,setPage] = useState("first");
 
     const [currentUser, setCurrentUser] = useState("nouser");
-    const [currUserId, setCurrUserId] = useState(null)
-    const [friendCode, setFriendCode] = useState("Loading...");
+    const [currUserId, setCurrUserId] = useState(null);
 
-    //==============================================
     const { chats, loading, refreshChats } = useFetchChats(currUserId);
+    const { friendCode, regenerateFriendCode } = useFriendCode(currUserId);
 
     // starts the Realtime listener in the background
     useMessageListener(currUserId, refreshChats);
-    //==============================================
 
     // reset user data
     function resetParametersForLogout() {
         setCurrUserId(null)
         setCurrentUser("nouser")
-        setFriendCode("Loading ...")
     }
-
-    //==============================================
-    // fetch friend code on mount / when currUserId changes
-        useEffect(() => {
-            const getMyFriendCode = async () => {
-                if (!currUserId) {
-                    return
-                }
     
-                const { data, error } = await supabase
-                    .from('user_codes')
-                    .select('friend_code')
-                    .eq('user_id', currUserId)
-                    .single();
-    
-                if (error) {
-                    setFriendCode("Error fetching friend code!");
-                } else {
-                    setFriendCode(data.friend_code);
-                }
-            };
-    
-            getMyFriendCode();
-        }, [currUserId]);
-
-        // Generate a new friend code ---------------
-
-        async function regenerateFriendCode() {
-         
-            const newCode = Math.random().toString(36).substring(2, 8).toUpperCase();
-
-            const { data, error } = await supabase
-                .from("user_codes")
-                .update({ friend_code: newCode })
-                .eq("user_id", currUserId)
-                .select("friend_code")
-                .single();
-
-            if (error) {
-                alert("Failed to update friend code!");
-            } else {
-                alert("New Friend Code Generated!")
-                setFriendCode(data.friend_code);
-            }
-        }
-
     //===========================================
+    // Website "Pages"
 
     if (page === "main") {
         return <MainPage 
@@ -126,6 +80,6 @@ export default function Router (props) {
         resetParametersForLogout={resetParametersForLogout}
         />
     } else {
-        setPage("main")
+        setPage("first")
     }
 }
