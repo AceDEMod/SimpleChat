@@ -64,10 +64,20 @@ export function useFetchChats(currUserId) {
         const chatData = dbChats?.[index];
 
         if (chatData) {
-          const otherUserId =
-            chatData.user1_id === currUserId
-              ? chatData.user2_id
-              : chatData.user1_id;
+          const isUser1 = chatData.user1_id === currUserId;
+          const otherUserId = isUser1
+            ? chatData.user2_id
+            : chatData.user1_id;
+
+          const lastReadAt = isUser1
+            ? chatData.user1_last_read_at
+            : chatData.user2_last_read_at;
+
+          const unreadCount = (chatData.messages || []).filter((msg) => {
+            if (msg.sender_id === currUserId) return false;
+            if (!lastReadAt) return true;
+            return new Date(msg.created_at) > new Date(lastReadAt);
+          }).length;
 
           // Query username_lookup table for the other user's username
           const { data: userData } = await supabase
@@ -81,7 +91,7 @@ export function useFetchChats(currUserId) {
           return {
             id: index + 1,
             name: username,
-            unread: 0,
+            unread: unreadCount,
             messages: chatData.messages || [],
             databaseId: chatData.id,
           };
@@ -101,9 +111,18 @@ export function useFetchChats(currUserId) {
     setLoading(false);
   }, [currUserId]);
 
+  const markChatAsRead = useCallback((databaseId) => {
+    if (!databaseId) return;
+    setChats((prevChats) =>
+      prevChats.map((chat) =>
+        chat.databaseId === databaseId ? { ...chat, unread: 0 } : chat
+      )
+    );
+  }, []);
+
   useEffect(() => {
     loadChats();
   }, [loadChats]);
 
-  return { chats, loading, refreshChats: loadChats };
+  return { chats, loading, refreshChats: loadChats, markChatAsRead };
 }

@@ -24,7 +24,7 @@ export default function Router (props) {
     const [currentUser, setCurrentUser] = useState("nouser");
     const [currUserId, setCurrUserId] = useState(null);
 
-    const { chats, loading, refreshChats } = useFetchChats(currUserId);
+    const { chats, loading, refreshChats, markChatAsRead } = useFetchChats(currUserId);
     const { friendCode, regenerateFriendCode } = useFriendCode(currUserId);
 
     // starts the Realtime listener in the background
@@ -46,6 +46,7 @@ export default function Router (props) {
         mychats={chats}
         currUserId={currUserId}
         refreshChats={refreshChats}
+        markChatAsRead={markChatAsRead}
         />
     } else if (page === "first") {
         return <FirstPage 

@@ -1,11 +1,14 @@
 import "./styles/chatmenu.css"
 
 export default function ChatMenu({ onSelectChat, currentChat, 
-    setCurrentChat, currUserId ,mychats }) {
+    setCurrentChat, currUserId ,mychats, markChatAsRead }) {
 
     const handleChatClick = (chat) => {
         onSelectChat(chat.messages);
         setCurrentChat(chat.id); 
+        if (chat.unread > 0) {
+            markChatAsRead(chat.databaseId)
+        }
     };
 
     return (

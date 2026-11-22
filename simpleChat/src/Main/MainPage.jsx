@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 
 import "./styles/mainpage.css"
 
-export default function MainPage ({setPage, currentUser, mychats, currUserId, refreshChats}) {
+export default function MainPage ({setPage, currentUser, mychats, currUserId, 
+    refreshChats, markChatAsRead}) {
 
     // active chat and user
     const [messages, setMessages] = useState(null);
@@ -44,6 +45,7 @@ export default function MainPage ({setPage, currentUser, mychats, currUserId, re
                     setCurrentChat={setCurrentChat}
                     currUserId={currUserId}
                     mychats={mychats}
+                    markChatAsRead={markChatAsRead}
                 />
             
                 <div className="textContainer">
