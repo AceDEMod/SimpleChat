@@ -6,11 +6,10 @@ import { useEffect, useState } from "react";
 import "./styles/mainpage.css"
 
 export default function MainPage ({setPage, currentUser, mychats, currUserId, 
-    refreshChats, markChatAsRead}) {
+    refreshChats, markChatAsRead, currentChat, setCurrentChat}) {
 
     // active chat and user
     const [messages, setMessages] = useState(null);
-    const [currentChat, setCurrentChat] = useState(null);
 
     //=============================================
     const getActiveChatName = () => {

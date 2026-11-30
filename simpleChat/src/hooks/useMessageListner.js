@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { supabase } from '../supabaseClient'; // Adjust path to your Supabase client
+import { supabase } from '../supabaseClient';
+import { useRef } from 'react';
 
 //========================================
 //======== One Issue: ====================
@@ -17,7 +18,14 @@ import { supabase } from '../supabaseClient'; // Adjust path to your Supabase cl
 // from working.
 //========================================
 
-export function useMessageListener(currUserId, refreshChats) {
+export function useMessageListener(currUserId, refreshChats, markChatAsRead, activeDatabaseId) {
+
+  const currentChatRef = useRef(activeDatabaseId);
+
+  useEffect(() => {
+    currentChatRef.current = activeDatabaseId;
+  }, [activeDatabaseId]);
+
   useEffect(() => {
     if (!currUserId) return;
 
@@ -30,9 +38,13 @@ export function useMessageListener(currUserId, refreshChats) {
           schema: 'public',
           table: 'messages',
         },
-        (payload) => {
-          // Only refresh if the message was sent by someone else
+        async (payload) => {
           if (payload.new.sender_id !== currUserId) {
+            const activeChatId = currentChatRef.current;
+
+            if (activeChatId && payload.new.chat_id === activeChatId) {
+              await markChatAsRead(activeChatId);
+            }
             refreshChats();
           }
         }

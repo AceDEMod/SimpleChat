@@ -23,12 +23,14 @@ export default function Router (props) {
 
     const [currentUser, setCurrentUser] = useState("nouser");
     const [currUserId, setCurrUserId] = useState(null);
+    const [currentChat, setCurrentChat] = useState(null);
 
     const { chats, loading, refreshChats, markChatAsRead, setFirstLoad } = useFetchChats(currUserId);
     const { friendCode, regenerateFriendCode } = useFriendCode(currUserId);
 
     // starts the Realtime listener in the background
-    useMessageListener(currUserId, refreshChats);
+    const activeDatabaseId = chats.find((c) => c.id === currentChat)?.databaseId || null;
+    useMessageListener(currUserId, refreshChats, markChatAsRead, activeDatabaseId);
 
     // reset user data
     function resetParametersForLogout() {
@@ -48,6 +50,8 @@ export default function Router (props) {
         currUserId={currUserId}
         refreshChats={refreshChats}
         markChatAsRead={markChatAsRead}
+        currentChat={currentChat}
+        setCurrentChat={setCurrentChat}
         />
     } else if (page === "first") {
         return <FirstPage 
