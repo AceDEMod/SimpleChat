@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { supabase } from '../supabaseClient'; // Adjust path to your Supabase client
+import { supabase } from '../supabaseClient'; 
 
 export function useFetchChats(currUserId) {
   const [chats, setChats] = useState([
@@ -11,6 +11,19 @@ export function useFetchChats(currUserId) {
   ]);
   const [loading, setLoading] = useState(true);
 
+  const [firstLoad, setFirstLoad] = useState(true);
+
+  if (firstLoad) {
+    setChats([
+      { id: 1, name: "empty", unread: 0, messages: [], databaseId: null },
+      { id: 2, name: "empty", unread: 0, messages: [], databaseId: null },
+      { id: 3, name: "empty", unread: 0, messages: [], databaseId: null },
+      { id: 4, name: "empty", unread: 0, messages: [], databaseId: null },
+      { id: 5, name: "empty", unread: 0, messages: [], databaseId: null },
+    ]);
+    setFirstLoad(false);
+  }
+
   const loadChats = useCallback(async () => {
       if (!currUserId) {
       setLoading(false);
@@ -18,15 +31,6 @@ export function useFetchChats(currUserId) {
     }
 
     setLoading(true);
-
-    // reset old chats
-    setChats([
-        { id: 1, name: "empty", unread: 0, messages: [], databaseId: null },
-        { id: 2, name: "empty", unread: 0, messages: [], databaseId: null },
-        { id: 3, name: "empty", unread: 0, messages: [], databaseId: null },
-        { id: 4, name: "empty", unread: 0, messages: [], databaseId: null },
-        { id: 5, name: "empty", unread: 0, messages: [], databaseId: null },
-      ]);
 
     // Query user's active chats (up to 5)
     const { data: dbChats, error } = await supabase
@@ -111,18 +115,50 @@ export function useFetchChats(currUserId) {
     setLoading(false);
   }, [currUserId]);
 
-  const markChatAsRead = useCallback((databaseId) => {
-    if (!databaseId) return;
+
+  const markChatAsRead = useCallback(async(databaseId) => {
+    if (!databaseId || !currUserId) return;
     setChats((prevChats) =>
       prevChats.map((chat) =>
         chat.databaseId === databaseId ? { ...chat, unread: 0 } : chat
       )
     );
-  }, []);
+
+    // update supabase
+    const { data: chat, error: fetchError } = await supabase
+    .from('chats')
+    .select('user1_id, user2_id')
+    .eq('id', databaseId)
+    .single();
+
+    if (fetchError || !chat) {
+      console.error('Error finding chat:', fetchError?.message);
+      return;
+    }
+
+    let columnToUpdate = null;
+    if (chat.user1_id === currUserId) {
+      columnToUpdate = 'user1_last_read_at';
+    } else if (chat.user2_id === currUserId) {
+      columnToUpdate = 'user2_last_read_at';
+    } else {
+      console.error('Current user is not a participant in this chat.');
+      return;
+    }
+
+    const { error: updateError } = await supabase
+      .from('chats')
+      .update({ [columnToUpdate]: new Date().toISOString() })
+      .eq('id', databaseId);
+
+    if (updateError) {
+      console.error('Error marking chat as read:', updateError.message);
+    }
+  }, [currUserId]);
 
   useEffect(() => {
     loadChats();
   }, [loadChats]);
 
-  return { chats, loading, refreshChats: loadChats, markChatAsRead };
+  return { chats, loading, refreshChats: loadChats, markChatAsRead, setFirstLoad };
 }

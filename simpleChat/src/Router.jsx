@@ -24,7 +24,7 @@ export default function Router (props) {
     const [currentUser, setCurrentUser] = useState("nouser");
     const [currUserId, setCurrUserId] = useState(null);
 
-    const { chats, loading, refreshChats, markChatAsRead } = useFetchChats(currUserId);
+    const { chats, loading, refreshChats, markChatAsRead, setFirstLoad } = useFetchChats(currUserId);
     const { friendCode, regenerateFriendCode } = useFriendCode(currUserId);
 
     // starts the Realtime listener in the background
@@ -34,6 +34,7 @@ export default function Router (props) {
     function resetParametersForLogout() {
         setCurrUserId(null)
         setCurrentUser("nouser")
+        setFirstLoad(true)
     }
     
     //===========================================
