@@ -47,70 +47,98 @@ export default function TextBox({messages, setMessages,
     if (currentChat == null || chatName === "empty") {
         setTextValue("");
         setSelectedFile(null);
-        alert("Please select a non empty chat!")
-        return
+        alert("Please select a non empty chat!");
+        return;
     }
     //-----------------------
 
     if ((hasText && checkLen()) || hasFile) {
-        
-        let localFileUrl = null;
-        let fileName = null;
-        let fileType = null;
-
-        if (selectedFile) {
-            localFileUrl = URL.createObjectURL(selectedFile);
-            fileName = selectedFile.name;
-            fileType = selectedFile.type;
-        }
-
         // get current chat database Id:
         const activeChat = mychats.find((chat) => chat.id === currentChat);
 
-        // safety guard 
+        // safety guard
         if (!activeChat || !activeChat.databaseId) {
-            alert("Invalid chat selected!");
-            return;
+        alert("Invalid chat selected!");
+        return;
         }
 
-        // message block
-        const newMessage = {
-            chat_id: activeChat.databaseId,
-            sender_id: currUserId,
-            content: textValue,
-            media_url: localFileUrl , // add fileUrl
-            //fileName: fileName,
-            media_type: fileType
+        const fileToUpload = selectedFile;
+        const messageContent = textValue;
+        const localFileUrl = fileToUpload ? URL.createObjectURL(fileToUpload) : null;
+        
+        let fileType = null;
+        if (fileToUpload) {
+            if (fileToUpload.type.startsWith("image/")) fileType = "image";
+            else if (fileToUpload.type.startsWith("video/")) fileType = "video";
+            else if (fileToUpload.type.startsWith("audio/")) fileType = "audio";
+            else fileType = "file";
+        }
+
+        // 1. Update UI right away (locally using temporary blob URL!)
+        const optimisticMessage = {
+        chat_id: activeChat.databaseId,
+        sender_id: currUserId,
+        content: messageContent,
+        media_url: localFileUrl,
+        media_type: fileType,
         };
 
-        // update UI right away ( localy! )
-        setMessages((prev) => [...prev, newMessage]);
-
+        setMessages((prev) => [...prev, optimisticMessage]);
         setTextValue("");
         setSelectedFile(null);
 
         if (fileInputRef.current) {
-            fileInputRef.current.value = "";
+        fileInputRef.current.value = "";
         }
 
-        // ----------------------------
-        // send to Supabase
-        const { error } = await supabase
-            .from("messages")
-            .insert([newMessage]);
+        // 2. If there is a file, upload it to Supabase Storage first
+        let uploadedMediaUrl = null;
 
-        if (error) {
-            console.error("Error sending message:", error.message);
-            alert("Failed to send message: " + error.message);
+        if (fileToUpload) {
+        const fileExt = fileToUpload.name.split(".").pop();
+        const safeName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
+        const filePath = `${activeChat.databaseId}/${safeName}`;
+
+        const { error: uploadError } = await supabase.storage
+            .from("chat-attachments")
+            .upload(filePath, fileToUpload);
+
+        if (uploadError) {
+            console.error("Error uploading file:", uploadError.message);
+            alert("Failed to upload file: " + uploadError.message);
             return;
         }
 
-        // reload chats 
+        const { data: urlData } = supabase.storage
+            .from("chat-attachments")
+            .getPublicUrl(filePath);
+
+        uploadedMediaUrl = urlData.publicUrl;
+        }
+
+        // 3. Send message to Supabase with the real bucket URL
+        const { error } = await supabase.from("messages").insert([
+        {
+            chat_id: activeChat.databaseId,
+            sender_id: currUserId,
+            content: messageContent,
+            media_url: uploadedMediaUrl,
+            media_type: fileType,
+        },
+        ]);
+
+        if (error) {
+        console.error("Error sending message:", error.message);
+        alert("Failed to send message: " + error.message);
+        return;
+        }
+
+        // 4. Reload chats (replaces the blob URL with the permanent Supabase URL)
         if (refreshChats) {
-            await refreshChats();
+        await refreshChats();
         }
     }
-}
+    }
 
     //=========================================
 

@@ -71,7 +71,6 @@ export default function Settings({ setPage, resetParametersForLogout }) {
                     className="backB"
                     onClick={() => {
                         goBackFun(setPage);
-                        resetParametersForLogout();
                     }}
                 >
                     Back
@@ -83,6 +82,7 @@ export default function Settings({ setPage, resetParametersForLogout }) {
                     className="logOut"
                     onClick={() => {
                         setPage("first");
+                        resetParametersForLogout();
                     }}
                 >
                     Log Out!
