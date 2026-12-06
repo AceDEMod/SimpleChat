@@ -204,12 +204,24 @@ export default function TextBox({messages, setMessages,
             />
 
             <div className="areaB">
-                <button className="enterB" onClick={enterAction}>Enter</button>
+                <button className="enterB" 
+                onClick={enterAction}>
+                Enter</button>
                 <input 
-                    type="file" 
-                    ref={fileInputRef}
-                    onChange={(e) => setSelectedFile(e.target.files[0])}
-                />
+                type="file" 
+                ref={fileInputRef}
+                onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+
+                    if (file.size > 50 * 1024 * 1024) {
+                        alert("File is too large! Max file size is 50MB.");
+                        e.target.value = "";
+                        return;
+                    }
+
+                    setSelectedFile(file);
+                }}/>
             </div>
                 
         </div>

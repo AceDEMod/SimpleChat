@@ -12,15 +12,30 @@ export default function RegisterForm ({ setPage }) {
 
     async function Authenticate(e) {
         e.preventDefault();        
-        const userVal = user.current.value;
+        const userVal = user.current.value.trim();
         const passVal = pass.current.value;
-        const emailVal = email.current.value;
+        const emailVal = email.current.value.trim();
         
         // Validation of data: ====================
 
-        // no empty inputs
+        // no empty inputs or short inputs
         if (!userVal || !passVal || !emailVal) {
             alert("Please fill in all the fields!")
+            return
+        }
+
+        if (userVal.length > 20) {
+            alert("Username too long! Max length 20!")
+            return
+        }
+
+        if (emailVal.length > 50) {
+            alert("Email too long! Max length 50!")
+            return
+        }
+
+        if (passVal.length > 40) {
+            alert("Password too long! Max length 40!")
             return
         }
 
@@ -33,7 +48,7 @@ export default function RegisterForm ({ setPage }) {
 
         // database error
         if (userCheckError) {
-            alert("Database Error, try again later!");
+            alert("Database Error: "+ userCheckError);
             return;
         }
 
