@@ -6,7 +6,7 @@
     background-color:rgb(226, 235, 252);
     border: solid black 2px;
     border-radius: 1vh;
-    overflow: scroll;
+    overflow: hidden;
 }
 
 /*=========================*/
