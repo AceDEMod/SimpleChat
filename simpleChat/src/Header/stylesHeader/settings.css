@@ -41,3 +41,11 @@
     border-radius: 1vh;
     border: 1px solid black;
 }
+/* ================= MOBILE ONLY (<= 768px) ================= */
+@media (max-width: 768px) {
+    .logOut {
+        width: auto ;
+        height: auto;
+        padding: 1em;
+    }
+}

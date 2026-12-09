@@ -44,3 +44,16 @@
     color: black;
     box-sizing: border-box;
 }
+
+/* ================= MOBILE ONLY (<= 768px) ================= */
+@media (max-width: 768px) {
+
+    .friends {
+        flex-direction: column;
+    }
+
+    .myElem {
+        height: 10dvh;
+        width: auto;
+    }
+}

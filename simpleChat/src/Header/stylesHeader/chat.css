@@ -23,3 +23,10 @@
     height: 4em;
     border-radius: 1em;
 }
+/* ================= MOBILE ONLY (<= 768px) ================= */
+@media (max-width: 768px) {
+    .myElement {
+        width: auto;
+        height: 10vhd;
+    }
+}
