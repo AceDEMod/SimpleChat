@@ -15,6 +15,7 @@ export default function TextBox({messages, setMessages,
     //============= Functions ======================
 
     const scrollToBottom = () => {
+        if (window.innerWidth <= 768) return;
         messagesEndRef.current?.scrollIntoView({ behavior: 
             "smooth" });
     };
@@ -189,7 +190,7 @@ export default function TextBox({messages, setMessages,
             
             <textarea 
             className="chatBox" 
-            placeholder="Say something!"
+            placeholder="Type here:"
             spellCheck="false"
             id="textArea"
             value={textValue}

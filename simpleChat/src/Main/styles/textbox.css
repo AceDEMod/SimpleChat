@@ -91,7 +91,6 @@
 
 /* ================= MOBILE ONLY (<= 768px) ================= */
 @media (max-width: 768px) {
-    /* Keeps the outer card from overflowing off the right side */
     .textContainer {
         width: 100%;
         margin: 0;
@@ -101,7 +100,7 @@
 
     .mainDiv {
         width: 100%;
-        height: auto; /* Lets the outer card shrink around the smaller chat box */
+        height: auto; 
         box-sizing: border-box;
     }
 
@@ -111,11 +110,10 @@
         flex-shrink: 0;
     }
     
-    /* Controls the exact height of the scrollable message screen */
     #chat.textContainer {
         flex: none;
         width: 100%;
-        height: 70dvh; /* Change this (e.g., 30dvh, 35dvh, 40dvh) to make it smaller or taller */
+        height: 70dvh;
         margin: 4px 0;
         padding: 10px;
         box-sizing: border-box;

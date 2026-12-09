@@ -42,7 +42,7 @@
     }
 
     .myh1 {
-        order: -1; /* Places SimpleChat cleanly at the top */
+        order: -1; 
         width: 100%;
         margin: 0 0 4px 0;
         font-size: 1.2rem;
@@ -50,7 +50,7 @@
     }
 
     .buttons {
-        flex: 1; /* All 4 buttons share the row evenly */
+        flex: 1;
         width: auto;
         padding: 8px 4px;
         font-size: 14px;

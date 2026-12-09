@@ -31,7 +31,7 @@
     }
 
     .mainContainer {
-        flex-direction: column;
+        flex-direction: column-reverse;
         flex: 1;
         height: auto;
         width: 100%;
@@ -42,7 +42,7 @@
 
     .textContainer {
         width: 100%;
-        flex: 1; /* Fills all remaining screen space below ChatMenu */
+        flex: 1; 
         min-height: 0;
         overflow: hidden;
     }

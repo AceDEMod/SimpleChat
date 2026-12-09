@@ -69,9 +69,9 @@
         margin-right: auto;
         padding: 8px;
         gap: 8px;
-        overflow-x: auto; /* Swipe horizontally through chats */
+        overflow-x: auto;
         overflow-y: scroll;
-        flex-shrink: 0; /* Prevents chat list from getting squished */
+        flex-shrink: 0;
         border-radius: 12px;
     }
 
