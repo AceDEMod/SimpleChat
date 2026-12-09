@@ -160,8 +160,7 @@ export default function TextBox({messages, setMessages,
                         
                         {msg.media_url && (
                         <div>
-                            {msg.media_tuploadedFileUrlype 
-                            && msg.media_type.startsWith("image/") ? 
+                            {msg.media_type?.startsWith("image") ? 
                             (
                                 <img 
                                 src={msg.media_url} 
