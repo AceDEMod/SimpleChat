@@ -189,7 +189,7 @@ export default function TextBox({messages, setMessages,
             
             <textarea 
             className="chatBox" 
-            placeholder="Type your message here..."
+            placeholder="Say something!"
             spellCheck="false"
             id="textArea"
             value={textValue}
@@ -203,24 +203,36 @@ export default function TextBox({messages, setMessages,
             />
 
             <div className="areaB">
-                <button className="enterB" 
-                onClick={enterAction}>
-                Enter</button>
+                <button className="enterB" onClick={enterAction}>
+                    Enter
+                </button>
+
                 <input 
-                type="file" 
-                ref={fileInputRef}
-                onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (!file) return;
+                    type="file" 
+                    ref={fileInputRef}
+                    style={{ display: "none" }}
+                    onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
 
-                    if (file.size > 50 * 1024 * 1024) {
-                        alert("File is too large! Max file size is 50MB.");
-                        e.target.value = "";
-                        return;
-                    }
+                        if (file.size > 50 * 1024 * 1024) {
+                            alert("File is too large! Max file size is 50MB.");
+                            e.target.value = "";
+                            return;
+                        }
 
-                    setSelectedFile(file);
-                }}/>
+                        setSelectedFile(file);
+                    }}
+                />
+
+                <button 
+                    type="button" 
+                    className="fileB"
+                    onClick={() => fileInputRef.current?.click()}
+                    title={selectedFile ? selectedFile.name : "Attach file"}
+                >
+                    {selectedFile ? "✅ File" : "📎 File"}
+                </button>
             </div>
                 
         </div>

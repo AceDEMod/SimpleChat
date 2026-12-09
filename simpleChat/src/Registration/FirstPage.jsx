@@ -4,12 +4,10 @@ import RegisterForm from "./RegisterForm.jsx";
 import { useState } from 'react';
 
 export default function FirstPage ( {setPage, setCurrentUser, setCurrUserId} ) {
-    // funkcii tuka
 
     // "log" || "reg"
     const [choice, setChoice] = useState('log');
 
-    // html tuka
     return (
         <div className="page-container">
             

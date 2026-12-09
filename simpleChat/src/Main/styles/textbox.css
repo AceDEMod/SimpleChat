@@ -8,7 +8,7 @@
     margin-right: 1em;
     margin-bottom: 1em;
     padding: 2%;
-    background-color:rgb(226, 235, 252);
+    background-color: rgb(226, 235, 252);
     overflow: auto;
 }
 
@@ -36,7 +36,7 @@
     width: 50%;
     height: 5em;
     border-radius: 1em;
-    background-color:rgb(226, 235, 252);
+    background-color: rgb(226, 235, 252);
     font-size: 16px; 
     font-family: inherit;
     padding: 10px;
@@ -50,15 +50,14 @@
     align-items: center;
 }
 
-.enterB {
+.enterB, .fileB {
     width: 100%;
-    height: 50%;
-    margin-bottom: 1em;
+    height: 45%;
+    margin-bottom: 0.5em;
     border: 1px solid black;
     border-radius: 1em;
+    cursor: pointer;
 }
-
-
 
 /*=================================*/
 
@@ -80,7 +79,7 @@
     padding: 10px 15px;
     margin: 8px;
     margin-right: auto;
-    background-color:cadetblue;
+    background-color: cadetblue;
     font-size: medium;
 }
 
@@ -88,4 +87,105 @@
     min-width: 50px;
     max-height: 250px;
     display: block;
+}
+
+/* ================= MOBILE ONLY (<= 768px) ================= */
+@media (max-width: 768px) {
+    /* Keeps the outer card from overflowing off the right side */
+    .textContainer {
+        width: 100%;
+        margin: 0;
+        padding: 8px;
+        box-sizing: border-box;
+    }
+
+    .mainDiv {
+        width: 100%;
+        height: auto; /* Lets the outer card shrink around the smaller chat box */
+        box-sizing: border-box;
+    }
+
+    .mainDiv h1 {
+        font-size: 1.1rem;
+        margin: 4px 0;
+        flex-shrink: 0;
+    }
+    
+    /* Controls the exact height of the scrollable message screen */
+    #chat.textContainer {
+        flex: none;
+        width: 100%;
+        height: 70dvh; /* Change this (e.g., 30dvh, 35dvh, 40dvh) to make it smaller or taller */
+        margin: 4px 0;
+        padding: 10px;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #chat.textContainer > div {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .receverDiv,
+    .senderDiv {
+        max-width: 80%;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .fileImg {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: 200px;
+        object-fit: contain;
+        box-sizing: border-box;
+    }
+
+    .inputArea {
+        width: 100%;
+        margin: 6px 0 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        box-sizing: border-box;
+    }
+
+    .chatBox {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+        height: 44px;
+        font-size: 16px;
+        padding: 10px;
+        border-radius: 14px;
+        resize: none;
+        box-sizing: border-box;
+    }
+
+    .areaB {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        height: 44px;
+        margin: 0;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .enterB,
+    .fileB {
+        width: auto;
+        height: 100%;
+        margin: 0;
+        padding: 0 10px;
+        font-size: 14px;
+        border-radius: 14px;
+        white-space: nowrap;
+    }
 }
