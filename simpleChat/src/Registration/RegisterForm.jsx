@@ -41,10 +41,7 @@ export default function RegisterForm ({ setPage }) {
 
         // is username taken -----
         const { data: existingUser, error: userCheckError } = await supabase
-        .from('username_lookup') 
-        .select('username')
-        .eq('username', userVal)
-        .maybeSingle();
+            .rpc('is_username_taken', { target_username: userVal });
 
         // database error
         if (userCheckError) {
@@ -98,7 +95,7 @@ export default function RegisterForm ({ setPage }) {
             <input className="input" type="text" ref={user} placeholder="Username"/>
             <input className="input" type="password" ref={pass} placeholder="Password"/>
             <input className="input" type="email" ref={email} placeholder="Email"/>
-            <button className="form-button" type="submit">Submit</button>
+            <button className="form-button" type="submit">Register</button>
         </form>
     )
 }

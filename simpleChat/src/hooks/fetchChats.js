@@ -83,14 +83,11 @@ export function useFetchChats(currUserId) {
             return new Date(msg.created_at) > new Date(lastReadAt);
           }).length;
 
-          // Query username_lookup table for the other user's username
-          const { data: userData } = await supabase
-            .from('username_lookup')
-            .select('username')
-            .eq('id', otherUserId)
-            .single();
+          // Query get_username_by_id RPC for the other user's username
+          const { data: fetchedUsername } = await supabase
+            .rpc('get_username_by_id', { target_user_id: otherUserId });
 
-          const username = userData?.username || `User ${otherUserId.slice(0, 6)}`;
+          const username = fetchedUsername || `User ${otherUserId.slice(0, 6)}`;
 
           return {
             id: index + 1,

@@ -14,9 +14,7 @@ export default function LoginForm ({ setPage, setCurrentUser, setCurrUserId }) {
         const passVal = pass.current.value;
 
         const { data: userData, error: lookupError } = await supabase
-            .from('username_lookup')
-            .select('email, id')
-            .eq('username', usernameVal)
+            .rpc('get_login_info_by_username', { target_username: usernameVal })
             .maybeSingle();
 
         if (lookupError || !userData) {
@@ -46,7 +44,7 @@ export default function LoginForm ({ setPage, setCurrentUser, setCurrUserId }) {
             <h2>Log In</h2>
             <input className="input" type="text" ref={user} placeholder="Username"/>
             <input className="input" type="password" ref={pass} placeholder="Password"/>
-            <button className="form-button" type="submit">Submit</button>
+            <button className="form-button" type="submit" >Log in</button>
         </form>
     )
 }
