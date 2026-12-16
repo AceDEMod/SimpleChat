@@ -27,7 +27,9 @@ export default function TextBox({messages, setMessages,
     // --------------------
 
     function checkLen() {
-        if (textValue.length <= 150) {
+        // temporarely 150 original
+        
+        if (textValue.length <= 15000) {
             return true;
         } else {
             //delete first message
