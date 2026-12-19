@@ -2,26 +2,23 @@ import "./stylesHeader/friends.css"
 import "./stylesHeader/default.css"
 import goBackFun from "../jsFunctions/backFun.js"
 
-import { useState, useRef } from "react"
+import { useRef } from "react"
 import { addByFriendCode } from "../jsFunctions/addByFriendCode.js"; 
 
-export default function Friends ({ setPage, currUserId, chats,
+export default function Friends ({ setPage, currUserId,
      mychats, refreshChats }) {
 
     const usernameRef = useRef(null);
     const codeRef = useRef(null);
-    const [errorMsg, setErrorMsg] = useState("");
 
     const handleAddFriend = async (e) => {
         if (e) e.preventDefault();
-        setErrorMsg("");
 
         const username = usernameRef.current?.value.trim();
         const friendCode = codeRef.current?.value.trim();
 
         // if wrong input
         if (!username || !friendCode) { 
-        setErrorMsg("Please enter both username and friend code.");
         alert("Wrong Username of Friend Code!"); 
         return;
         }
@@ -40,7 +37,6 @@ export default function Friends ({ setPage, currUserId, chats,
             }
         } 
         else {
-            setErrorMsg(result.error);
             alert("Server Error")
         }
     };

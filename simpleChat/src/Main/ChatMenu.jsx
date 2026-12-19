@@ -1,7 +1,7 @@
 import "./styles/chatmenu.css"
 
 export default function ChatMenu({ onSelectChat, currentChat, 
-    setCurrentChat, currUserId ,mychats, markChatAsRead }) {
+    setCurrentChat ,mychats, markChatAsRead }) {
 
     const handleChatClick = (chat) => {
         onSelectChat(chat.messages);
