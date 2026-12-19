@@ -1,6 +1,6 @@
 import "./stylesHeader/default.css"
 import "./stylesHeader/chat.css"
-import goBackFun from "./backFun.js"
+import goBackFun from "../jsFunctions/backFun.js"
 
 import { supabase } from "../supabaseClient.js"
 

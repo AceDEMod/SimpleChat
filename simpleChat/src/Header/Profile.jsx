@@ -1,8 +1,6 @@
 import "./stylesHeader/profile.css"
 import "./stylesHeader/default.css"
-import goBackFun from "./backFun.js"
-
-import { useState, useEffect } from "react"
+import goBackFun from "../jsFunctions/backFun.js"
 
 export default function Profile ({currentUser, setPage, friendCode, 
     mychats, regenerateFriendCode}) {

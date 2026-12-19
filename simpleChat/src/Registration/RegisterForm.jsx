@@ -1,6 +1,7 @@
 import "./sizings.css"
 import { useRef, useState } from 'react';
 import { supabase } from "../supabaseClient"
+import passCheck from "../jsFunctions/checkPasswordRequirement";
 
 export default function RegisterForm ({ setPage }) {
 
@@ -61,12 +62,8 @@ export default function RegisterForm ({ setPage }) {
         }
         // -------------------------
 
-         // validate password (min 8 chars, 1 uppercase, 1 special character)
-        const passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>_\-\\[\]\/~`+=;']).{8,}$/;
-        if (!passwordRegex.test(passVal)) {
-            alert("Password must contain 8 characters, one uppercase letter and one special sign!");
-            return;
-        }
+        // does password meet requirements
+        if (!passCheck(passVal))
 
         // validate email  
         if (!emailVal.includes("@")) {
@@ -88,7 +85,7 @@ export default function RegisterForm ({ setPage }) {
             });
 
             if (error) {
-            alert("Registration failed, try again later!");
+            alert("Registration failed, try again!");
             } else {
             alert("Registered successfully!\nYou can now log in!");
             }
