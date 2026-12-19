@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import "./stylesHeader/default.css";
 import "./stylesHeader/settings.css";
 import ColorChooser from "./ColorChooser.jsx";
@@ -10,6 +10,19 @@ export default function Settings({ setPage, resetParametersForLogout }) {
     const currentPass = useRef(null);
     const newPass = useRef(null);
     const repeatPass = useRef(null);
+    const [isUpdating, setIsUpdating] = useState(false);
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+        if (isUpdating) return;
+
+        setIsUpdating(true);
+        try {
+            await resetPassword(e, currentPass, newPass, repeatPass);
+        } finally {
+            setIsUpdating(false);
+        }
+    }
 
     return (
         <div className="wrapper">
@@ -40,7 +53,7 @@ export default function Settings({ setPage, resetParametersForLogout }) {
                     <div>
                         <h1 style={{ textAlign: "center" }}>Reset Password</h1>
                         <form className="resetForm" 
-                        onSubmit={(e) => resetPassword(e, currentPass, newPass, repeatPass)}>
+                        onSubmit={handleSubmit}>
                             <label className="changeForm-label">Current Password:</label>
                             <input
                                 ref={currentPass}
