@@ -1,5 +1,5 @@
 import "./sizings.css"
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { supabase } from "../supabaseClient"
 
 export default function RegisterForm ({ setPage }) {
@@ -7,11 +7,16 @@ export default function RegisterForm ({ setPage }) {
     const user = useRef(null);
     const pass = useRef(null);
     const email = useRef(null);
+
+    const [isPressed, setIsPressed] = useState(false);
     
     //==================================
 
     async function Authenticate(e) {
-        e.preventDefault();        
+        e.preventDefault();     
+        if (isPressed) { return; }
+
+        setIsPressed(true);
         const userVal = user.current.value.trim();
         const passVal = pass.current.value;
         const emailVal = email.current.value.trim();
@@ -71,20 +76,26 @@ export default function RegisterForm ({ setPage }) {
        
         //==============================
 
-        const { data, error } = await supabase.auth.signUp({
+        try {
+            const { data, error } = await supabase.auth.signUp({
             email: emailVal,
             password: passVal,
             options: {
                 data: {
-                    username: userVal
-                }
-            }
-        });
+                username: userVal,
+                },
+            },
+            });
 
-        if (error) {
+            if (error) {
             alert("Registration failed, try again later!");
-        } else {
-            alert("Registered sucessfully!\nYou can now log in!"); 
+            } else {
+            alert("Registered successfully!\nYou can now log in!");
+            }
+        } catch (err) {
+            console.log("Something went wrong. Please check your connection.");
+        } finally {
+            setIsPressed(false);
         }
     }
     //==================================
@@ -95,7 +106,7 @@ export default function RegisterForm ({ setPage }) {
             <input className="input" type="text" ref={user} placeholder="Username"/>
             <input className="input" type="password" ref={pass} placeholder="Password"/>
             <input className="input" type="email" ref={email} placeholder="Email"/>
-            <button className="form-button" type="submit">Register</button>
+            <button className="form-button" type="submit" disabled={isPressed}>Register</button>
         </form>
     )
 }
