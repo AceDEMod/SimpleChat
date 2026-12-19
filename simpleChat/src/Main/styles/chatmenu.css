@@ -3,7 +3,7 @@
     max-height: 70%;
     margin-top: 1em;
     margin-bottom: auto;
-    background-color: rgb(226, 235, 252);
+    background-color: var(--chat-bg);
     border: solid black 2px;
     border-radius: 1vh;
     overflow: scroll;
@@ -28,17 +28,17 @@
     border: solid black 1px;
     border-radius: 1em;
     overflow: hidden;
-    background-color: white;
+    background-color: whitesmoke;
 }
 
 .selectedChatItem {
     display: flexbox;
     width: 90%;
     margin: 1em;
-    border: solid black 1px;
+    border: solid black 2px;
     border-radius: 1em;
     overflow: hidden;
-    background-color: rgba(127, 255, 212, 0.352);
+    background-color: whitesmoke;
 }
 
 .chatName {

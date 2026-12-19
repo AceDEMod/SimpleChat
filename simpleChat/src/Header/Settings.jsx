@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import "./stylesHeader/default.css";
 import "./stylesHeader/settings.css";
+import ColorChooser from "./ColorChooser.jsx";
 
 import goBackFun from "./backFun.js";
 import { supabase } from "../supabaseClient.js";
@@ -88,38 +89,46 @@ export default function Settings({ setPage, resetParametersForLogout }) {
                     Log Out!
                 </button>
 
-                <div>
-                    <h1 style={{ textAlign: "center" }}>Reset Password</h1>
-                    <form className="resetForm" onSubmit={resetPassword}>
-                        <label className="changeForm-label">Current Password:</label>
-                        <input
-                            ref={currentPass}
-                            type="password"
-                            className="changeForm-input"
-                            required
-                        />
-                        <br />
-                        <label className="changeForm-label">New Password:</label>
-                        <input
-                            ref={newPass}
-                            type="password"
-                            className="changeForm-input"
-                            required
-                        />
-                        <br />
-                        <label className="changeForm-label">Repeat New Password:</label>
-                        <input
-                            ref={repeatPass}
-                            type="password"
-                            className="changeForm-input"
-                            required
-                        />
-                        <br />
-                        <button type="submit" className="changeButton">
-                            Change Password
-                        </button>
-                    </form>
+                <div className="settingsMenu">
+                    <div>
+                        <h1 style={{ textAlign: "center" }}>Reset Password</h1>
+                        <form className="resetForm" onSubmit={resetPassword}>
+                            <label className="changeForm-label">Current Password:</label>
+                            <input
+                                ref={currentPass}
+                                type="password"
+                                className="changeForm-input"
+                                required
+                            />
+                            <br />
+                            <label className="changeForm-label">New Password:</label>
+                            <input
+                                ref={newPass}
+                                type="password"
+                                className="changeForm-input"
+                                required
+                            />
+                            <br />
+                            <label className="changeForm-label">Repeat New Password:</label>
+                            <input
+                                ref={repeatPass}
+                                type="password"
+                                className="changeForm-input"
+                                required
+                            />
+                            <br />
+                            <button type="submit" className="changeButton">
+                                Change Password
+                            </button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <h1 style={{ textAlign: "center" }}>Appearance</h1>
+                        <ColorChooser />
+                    </div>
                 </div>
+
             </div>
         </div>
     );

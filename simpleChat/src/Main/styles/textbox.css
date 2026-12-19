@@ -1,6 +1,7 @@
 .textContainer {
     flex: 1;
     width: 75%;
+    height: 90%;
     border: solid black 2px;
     border-radius: 1vh;
     margin-top: 1em;
@@ -8,8 +9,8 @@
     margin-right: 1em;
     margin-bottom: 1em;
     padding: 2%;
-    background-color: rgb(226, 235, 252);
-    overflow: auto;
+    background-color: var(--chat-bg);
+    overflow: scroll;
 }
 
 .mainDiv {
@@ -69,7 +70,7 @@
     padding: 10px 15px;
     margin: 8px;
     margin-left: auto;
-    background-color: bisque;
+    background-color: var(--my-msg-bg);
     font-size: medium;
 }
 
@@ -81,7 +82,7 @@
     padding: 10px 15px;
     margin: 8px;
     margin-right: auto;
-    background-color: cadetblue;
+    background-color: var(--other-msg-bg);
     font-size: medium;
 }
 

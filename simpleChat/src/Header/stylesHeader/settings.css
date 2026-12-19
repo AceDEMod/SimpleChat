@@ -6,6 +6,8 @@
     border: 1px solid black;
     border-radius: 1em;
     font-size: large;
+    margin-top: auto;
+    margin-bottom: auto;
 }
 /*=======================*/
 .resetForm {
@@ -41,11 +43,25 @@
     border-radius: 1vh;
     border: 1px solid black;
 }
+
+.settingsMenu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center; 
+    gap: 20rem;               
+    margin: 5em;
+}
 /* ================= MOBILE ONLY (<= 768px) ================= */
 @media (max-width: 768px) {
     .logOut {
-        width: auto ;
+        width: auto;
         height: auto;
         padding: 1em;
+    }
+
+    .settingsMenu {
+        flex-direction: column;
+        gap: 3rem;
+        margin: 2em 1em;
     }
 }

@@ -1,0 +1,6 @@
+:root {
+    background-color: antiquewhite;
+    --chat-bg: rgb(226, 235, 252);
+    --my-msg-bg: bisque;
+    --other-msg-bg: cadetblue;
+}
