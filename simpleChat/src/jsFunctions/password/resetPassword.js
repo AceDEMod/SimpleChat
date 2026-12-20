@@ -1,4 +1,4 @@
-import { supabase } from "../supabaseClient";
+import { supabase } from "../../supabaseClient";
 import passCheck from "./checkPasswordRequirement";
 
 export async function resetPassword(e, currentPass, newPass,repeatPass) {
