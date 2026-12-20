@@ -1,7 +1,7 @@
 import "./stylesHeader/default.css"
 import "./stylesHeader/chat.css"
 import goBackFun from "../jsFunctions/backFun.js"
-import removeFriend from "../jsFunctions/removeFriend.js";
+import removeFriend from "../jsFunctions/friend/removeFriend.js";
 
 export default function Chat ({ setPage, mychats, refreshChats }) {
     

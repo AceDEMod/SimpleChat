@@ -1,5 +1,5 @@
 import { supabase } from "../supabaseClient"
-import passCheck from "../jsFunctions/checkPasswordRequirement";
+import passCheck from "./password/checkPasswordRequirement";
 
 export default async function Authenticate(e, user, pass, email, isPressed, setIsPressed, ) {
         e.preventDefault();     

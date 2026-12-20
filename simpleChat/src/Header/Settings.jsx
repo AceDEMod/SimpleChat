@@ -4,7 +4,7 @@ import "./stylesHeader/settings.css";
 import ColorChooser from "./ColorChooser.jsx";
 
 import goBackFun from "../jsFunctions/backFun.js"
-import { resetPassword } from "../jsFunctions/resetPassword.js";
+import { resetPassword } from "../jsFunctions/password/resetPassword.js";
 
 export default function Settings({ setPage, resetParametersForLogout }) {
     const currentPass = useRef(null);
