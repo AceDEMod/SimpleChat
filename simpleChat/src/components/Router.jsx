@@ -1,19 +1,19 @@
 // main pages
-import FirstPage from "./Registration/FirstPage"
-import MainPage from "./Main/MainPage"
+import FirstPage from "../Registration/FirstPage"
+import MainPage from "../Main/MainPage"
 
 // header pages
-import Profile from "./Header/Profile";
-import Friends from "./Header/Friends"
-import Chat from "./Header/Chat";
-import Settings from "./Header/Settings";
+import Profile from "../Header/Profile";
+import Friends from "../Header/Friends"
+import Chat from "../Header/Chat";
+import Settings from "../Header/Settings";
 
 // hooks
-import { useFetchChats } from './hooks/fetchChats'; 
-import { useMessageListener } from "./hooks/useMessageListner";
-import { useFriendCode } from "./hooks/useFriendCode";
+import { useFetchChats } from '../hooks/fetchChats'; 
+import { useMessageListener } from "../hooks/useMessageListner";
+import { useFriendCode } from "../hooks/useFriendCode";
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 
 export default function Router (props) {
 

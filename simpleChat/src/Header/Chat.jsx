@@ -3,8 +3,6 @@ import "./stylesHeader/chat.css"
 import goBackFun from "../jsFunctions/backFun.js"
 import removeFriend from "../jsFunctions/removeFriend.js";
 
-import { supabase } from "../supabaseClient.js"
-
 export default function Chat ({ setPage, mychats, refreshChats }) {
     
     async function handleRemove(index) {
@@ -23,6 +21,8 @@ export default function Chat ({ setPage, mychats, refreshChats }) {
 
         await removeFriend(selectedChat, refreshChats);
     }
+
+    //================================================================
 
     return (
         <div className="wrapper">

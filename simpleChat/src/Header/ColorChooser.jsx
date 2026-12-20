@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import SwatchRow from "../components/SwatchRow.jsx";
 
 const DEFAULT_THEME = {
   myMsg: "bisque",
@@ -20,7 +21,7 @@ export default function ColorChooser() {
         return saved ? JSON.parse(saved) : DEFAULT_THEME;
      });
 
-    // Sync changes to :root CSS variables and localStorage
+    // Sync changes to :root 
     useEffect(() => {
         const root = document.documentElement;
         root.style.setProperty("--my-msg-bg", theme.myMsg);
@@ -81,31 +82,3 @@ export default function ColorChooser() {
     );
 }
 
-// ==============
-function SwatchRow({ label, colors, selected, onSelect }) {
-  return (
-    <div>
-      <p style={{ marginBottom: "8px", fontWeight: "500" }}>{label}</p>
-      <div style={{ display: "flex", gap: "10px" }}>
-        {colors.map((color) => (
-          <button
-            key={color}
-            type="button"
-            onClick={() => onSelect(color)}
-            aria-label={`Select ${color} for ${label}`}
-            style={{
-              backgroundColor: color,
-              width: "32px",
-              height: "32px",
-              borderRadius: "50%",
-              cursor: "pointer",
-              border: selected === color ? "3px solid #ffffff" : "2px solid transparent",
-              outline: selected === color ? "2px solid #000000" : "none",
-              transition: "transform 0.1s ease",
-            }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
