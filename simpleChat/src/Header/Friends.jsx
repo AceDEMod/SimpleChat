@@ -1,9 +1,9 @@
 import "./stylesHeader/friends.css"
 import "./stylesHeader/default.css"
 import goBackFun from "../jsFunctions/backFun.js"
+import  addByFriendCode  from "../jsFunctions/addByFriendCode.js"; 
 
 import { useRef } from "react"
-import { addByFriendCode } from "../jsFunctions/addByFriendCode.js"; 
 
 export default function Friends ({ setPage, currUserId,
      mychats, refreshChats }) {

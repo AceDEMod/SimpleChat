@@ -3,7 +3,7 @@ import { supabase } from '../supabaseClient.js';
  * Invokes the Supabase RPC function to create or fetch a chat using target username and code.
  * Handles the 5-chat active limit and prevents self-chat.
  */
-export async function addByFriendCode(currUserId, targetUsername, targetCode) {
+export default async function addByFriendCode(currUserId, targetUsername, targetCode) {
   if (!currUserId) {
     return { success: false, error: 'User not logged in' };
   } // fail safe

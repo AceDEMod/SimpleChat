@@ -1,33 +1,27 @@
 import "./stylesHeader/default.css"
 import "./stylesHeader/chat.css"
 import goBackFun from "../jsFunctions/backFun.js"
+import removeFriend from "../jsFunctions/removeFriend.js";
 
 import { supabase } from "../supabaseClient.js"
 
 export default function Chat ({ setPage, mychats, refreshChats }) {
     
-    async function removeFriend(index) {
+    async function handleRemove(index) {
         const selectedChat = mychats[index];
 
         if (!selectedChat || selectedChat.name === "empty" || !selectedChat.databaseId) {
-            console.log("Please select a non empty chat!")
+            console.log("Please select a non empty chat!");
             return;
         }
 
-        const { error } = await supabase
-            .from("chats")
-            .delete()
-            .eq("id", selectedChat.databaseId);
-
-        if (error) {
-            console.error("Failed to remove chat:", error.message);
-            alert("Error removing friend!");
-            return;
+        const confirmed = window.confirm(`Are you sure you want to remove ${selectedChat.name}?`);
+        
+        if (!confirmed) {
+            return; 
         }
 
-        if (refreshChats) {
-            await refreshChats();
-        }
+        await removeFriend(selectedChat, refreshChats);
     }
 
     return (
@@ -51,7 +45,7 @@ export default function Chat ({ setPage, mychats, refreshChats }) {
                         <p>{chat.name}</p>
                         <button 
                         className="removeB"
-                        onClick={() => removeFriend(index)}
+                        onClick={() => handleRemove(index)}
                         >Remove</button>
                     </div>
                     
