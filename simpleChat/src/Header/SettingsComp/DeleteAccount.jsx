@@ -29,6 +29,8 @@ export default function DeleteAccount({ mychats, setPage, resetParametersForLogo
         }
     }
 
+    // =============================
+
     return (
         <div className="mainDiv">
             <h1>Delete Account</h1><br/>

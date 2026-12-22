@@ -1,45 +1,57 @@
 import { useState, useEffect } from "react";
 import SwatchRow from "../../components/SwatchRow.jsx";
-
-const DEFAULT_THEME = {
-  myMsg: "bisque",
-  otherMsg: "cadetblue",
-  chatBg: "rgb(226, 235, 252)",
-};
+import {
+  DEFAULT_THEME,
+  fetchUserTheme,
+  saveUserTheme,
+} from "../../jsFunctions/theme/getTheme.js";
 
 const COLOR_OPTIONS = {
-  myMsg: ["bisque","red", "green", "blue", "#ed00f9", "#0be9f5"],
-  otherMsg: ["cadetblue","red", "green", "blue", "#ed00f9", "#0be9f5"],
+  myMsg: ["bisque", "red", "green", "blue", "#ed00f9", "#0be9f5"],
+  otherMsg: ["cadetblue", "red", "green", "blue", "#ed00f9", "#0be9f5"],
   chatBg: ["rgb(226, 235, 252)", "#d1d5db", "#e6d8c3", "#c8e6c9", "#e1d5f5", "#fae1bd"],
 };
 
-export default function ColorChooser() {
+export default function ColorChooser({ userId }) {
 
-    // The theme ====
     const [theme, setTheme] = useState(() => {
-        const saved = localStorage.getItem("chat-theme");
-        return saved ? JSON.parse(saved) : DEFAULT_THEME;
-     });
+    const saved = localStorage.getItem("chat-theme");
+    return saved ? JSON.parse(saved) : DEFAULT_THEME;
+  });
 
-    // Sync changes to :root 
-    useEffect(() => {
-        const root = document.documentElement;
-        root.style.setProperty("--my-msg-bg", theme.myMsg);
-        root.style.setProperty("--other-msg-bg", theme.otherMsg);
-        root.style.setProperty("--chat-bg", theme.chatBg);
+  // Get user themes
+  useEffect(() => {
+    if (!userId) return;
 
-        localStorage.setItem("chat-theme", JSON.stringify(theme));
-    }, [theme]);
+    fetchUserTheme(userId).then((dbTheme) => {
+      setTheme(dbTheme);
+    });
+  }, [userId]);
 
-    const updateColor = (key, color) => {
-        setTheme((prev) => ({ ...prev, [key]: color }));
-    };
+  // Sync changes to :root and localStorage
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty("--my-msg-bg", theme.myMsg);
+    root.style.setProperty("--other-msg-bg", theme.otherMsg);
+    root.style.setProperty("--chat-bg", theme.chatBg);
 
-    const resetTheme = () => {
-        setTheme(DEFAULT_THEME);
-    };
+    localStorage.setItem("chat-theme", JSON.stringify(theme));
+  }, [theme]);
 
-    // ====================
+
+  const updateColor = (key, color) => {
+    setTheme((prev) => {
+      const updated = { ...prev, [key]: color };
+      if (userId) saveUserTheme(userId, updated);
+      return updated;
+    });
+  };
+
+  const resetTheme = () => {
+    setTheme(DEFAULT_THEME);
+    if (userId) saveUserTheme(userId, DEFAULT_THEME);
+  };
+
 
     return (
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>

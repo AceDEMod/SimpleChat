@@ -12,6 +12,7 @@ import Settings from "../Header/Settings";
 import { useFetchChats } from '../hooks/fetchChats'; 
 import { useMessageListener } from "../hooks/useMessageListner";
 import { useFriendCode } from "../hooks/useFriendCode";
+import { clearTheme } from "../jsFunctions/theme/clearTheme";
 
 import { useState } from "react"
 import { supabase } from "../supabaseClient";
@@ -32,8 +33,9 @@ export default function Router (props) {
     const activeDatabaseId = chats.find((c) => c.id === currentChat)?.databaseId || null;
     useMessageListener(currUserId, refreshChats, markChatAsRead, activeDatabaseId);
 
-    // reset user data
+    // reset user data == function
     async function resetParametersForLogout() {
+        clearTheme()
         setCurrUserId(null)
         setCurrentUser("nouser")
         setFirstLoad(true)
@@ -86,6 +88,7 @@ export default function Router (props) {
         setPage={setPage}
         resetParametersForLogout={resetParametersForLogout}
         mychats={chats}
+        currUserId={currUserId}
         />
     } else {
         setPage("first")

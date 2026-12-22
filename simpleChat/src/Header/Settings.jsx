@@ -7,7 +7,7 @@ import DeleteAccount from "./SettingsComp/DeleteAccount.jsx";
 import goBackFun from "../jsFunctions/backFun.js"
 import { resetPassword } from "../jsFunctions/password/resetPassword.js";
 
-export default function Settings({ setPage, resetParametersForLogout, mychats }) {
+export default function Settings({ setPage, resetParametersForLogout, mychats, currUserId }) {
     const currentPass = useRef(null);
     const newPass = useRef(null);
     const repeatPass = useRef(null);
@@ -84,17 +84,20 @@ export default function Settings({ setPage, resetParametersForLogout, mychats })
                             </button>
                         </form>
                     </div>
-
+                    
                     <div>
                         <h1 style={{ textAlign: "center" }}>Appearance</h1>
-                        <ColorChooser />
+                        <ColorChooser 
+                        userId={currUserId}
+                        />
                     </div>
-
+                    
                     <div>
                         <DeleteAccount 
                         mychats={mychats}
                         setPage={setPage}
-                        resetParametersForLogout={resetParametersForLogout}/>
+                        resetParametersForLogout={resetParametersForLogout}
+                        />
                     </div>
                 </div>
 

@@ -1,6 +1,7 @@
 import TextBox from "./TextBox";
 import ChatMenu from "./ChatMenu";
 import Header from "./Header";
+import { fetchUserTheme } from "../jsFunctions/theme/getTheme.js";
 import { useEffect, useState } from "react";
 
 import "./styles/mainpage.css"
@@ -26,6 +27,19 @@ export default function MainPage ({setPage, currentUser, mychats, currUserId,
         }
     }, [mychats, currentChat]);
 
+    useEffect(() => {
+        if (!currUserId) return;
+
+        fetchUserTheme(currUserId).then((theme) => {
+            const root = document.documentElement;
+            root.style.setProperty("--my-msg-bg", theme.myMsg);
+            root.style.setProperty("--other-msg-bg", theme.otherMsg);
+            root.style.setProperty("--chat-bg", theme.chatBg);
+
+            localStorage.setItem("chat-theme", JSON.stringify(theme));
+        });
+        
+    }, [currUserId])
     //=============================================
 
     return (
