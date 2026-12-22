@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import "./stylesHeader/default.css";
 import "./stylesHeader/settings.css";
-import ColorChooser from "./ColorChooser.jsx";
-import DeleteAccount from "./DeleteAccount.jsx";
+import ColorChooser from "./SettingsComp/ColorChooser.jsx";
+import DeleteAccount from "./SettingsComp/DeleteAccount.jsx";
 
 import goBackFun from "../jsFunctions/backFun.js"
 import { resetPassword } from "../jsFunctions/password/resetPassword.js";

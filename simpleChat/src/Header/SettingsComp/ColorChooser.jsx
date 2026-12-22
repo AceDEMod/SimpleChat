@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import SwatchRow from "../components/SwatchRow.jsx";
+import SwatchRow from "../../components/SwatchRow.jsx";
 
 const DEFAULT_THEME = {
   myMsg: "bisque",
