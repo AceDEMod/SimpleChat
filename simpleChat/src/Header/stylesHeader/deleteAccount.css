@@ -1,0 +1,19 @@
+.mainDiv {
+    text-align: center;
+    width: 100%;
+    padding: 1dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+
+.deleteB {
+    min-width: fit-content;
+    min-height: fit-content;
+    width: 50%;
+    height: 20%;
+    padding: 1em;
+    font-size: large;
+    overflow: hidden;
+}

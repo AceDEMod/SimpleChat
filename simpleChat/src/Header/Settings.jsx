@@ -2,11 +2,12 @@ import { useRef, useState } from "react";
 import "./stylesHeader/default.css";
 import "./stylesHeader/settings.css";
 import ColorChooser from "./ColorChooser.jsx";
+import DeleteAccount from "./DeleteAccount.jsx";
 
 import goBackFun from "../jsFunctions/backFun.js"
 import { resetPassword } from "../jsFunctions/password/resetPassword.js";
 
-export default function Settings({ setPage, resetParametersForLogout }) {
+export default function Settings({ setPage, resetParametersForLogout, mychats }) {
     const currentPass = useRef(null);
     const newPass = useRef(null);
     const repeatPass = useRef(null);
@@ -87,6 +88,13 @@ export default function Settings({ setPage, resetParametersForLogout }) {
                     <div>
                         <h1 style={{ textAlign: "center" }}>Appearance</h1>
                         <ColorChooser />
+                    </div>
+
+                    <div>
+                        <DeleteAccount 
+                        mychats={mychats}
+                        setPage={setPage}
+                        resetParametersForLogout={resetParametersForLogout}/>
                     </div>
                 </div>
 

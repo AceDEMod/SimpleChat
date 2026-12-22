@@ -14,6 +14,7 @@ import { useMessageListener } from "../hooks/useMessageListner";
 import { useFriendCode } from "../hooks/useFriendCode";
 
 import { useState } from "react"
+import { supabase } from "../supabaseClient";
 
 export default function Router (props) {
 
@@ -32,10 +33,11 @@ export default function Router (props) {
     useMessageListener(currUserId, refreshChats, markChatAsRead, activeDatabaseId);
 
     // reset user data
-    function resetParametersForLogout() {
+    async function resetParametersForLogout() {
         setCurrUserId(null)
         setCurrentUser("nouser")
         setFirstLoad(true)
+        await supabase.auth.signOut();
     }
     
     //===========================================
@@ -83,6 +85,7 @@ export default function Router (props) {
         return <Settings
         setPage={setPage}
         resetParametersForLogout={resetParametersForLogout}
+        mychats={chats}
         />
     } else {
         setPage("first")
