@@ -1,4 +1,4 @@
-import "./stylesHeader/deleteAccount.css"
+import "../stylesHeader/deleteAccount.css"
 import deleteAccount from "../../jsFunctions/deleteAccount";
 
 export default function DeleteAccount({ mychats, setPage, resetParametersForLogout }) {
