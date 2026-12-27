@@ -19,6 +19,7 @@
     text-align: center;
     width: 8%;
     padding: 1em;
+    overflow: hidden;
 }
 
 .myh1 {
